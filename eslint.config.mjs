@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Saved third-party SEO reference pages are not application source.
+    "Seo Guide/**",
   ]),
 ]);
 

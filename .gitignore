@@ -39,3 +39,22 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local design, research, and agent working material (not deployment inputs)
+/Seo Guide/
+/design.pen
+/guide.md
+/prd.md
+/prompt.md
+/seo-audit.md
+/mercury-shape.glsl
+/.omnirush/
+/.opencode/
+
+# unused artwork; imported application artwork is versioned
+/icons/book.jpg
+/icons/upload.jpg
+/icons/QR_code_icon_2K_20261008155757.jpg
+/icons/QR_scan_icon_generating_2K_20261008155713.jpg
+/icons/QR_Scanner_icon_rendering_2K_20261008155738.jpg
+/icons/ZIP_export_icon_design_2K_20261008155812.jpg

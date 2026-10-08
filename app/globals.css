@@ -1,26 +1,61 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --surface-canvas: #f6f5f1;
+  --surface-default: #ffffff;
+  --surface-subtle: #ecece6;
+  --surface-primary: #e6ede7;
+  --text-primary: #252a27;
+  --text-secondary: #565f58;
+  --text-on-primary: #ffffff;
+  --action-primary: #315a4a;
+  --border-subtle: #d9ddd5;
+  --status-error: #943b32;
+  --status-error-surface: #f8ebe8;
+  --status-warning: #79551e;
+  --status-warning-surface: #f6eedc;
+  --space-s: 8px;
+  --space-md: 16px;
+  --space-ls: 24px;
+  --space-xl: 32px;
+  --type-s: 12px;
+  --type-md: 16px;
+  --type-ls: 22px;
+  --type-xl: 32px;
+  --radius-md: 16px;
+  --radius-xl: 24px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+  }
+  body {
+    background: var(--surface-canvas);
+    color: var(--text-primary);
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .font-primary {
+    font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+  }
+  :focus-visible {
+    outline: 2px solid var(--action-primary);
+    outline-offset: 4px;
+  }
+  button, summary, select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  ::selection {
+    background: var(--surface-primary);
+    color: var(--text-primary);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

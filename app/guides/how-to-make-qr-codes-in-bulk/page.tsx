@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { Archive, ListChecks, QrCode } from "lucide-react";
+import { ArticlePage, GuideCallout, GuideStat, Checklist } from "@/components/content/editorial-page";
+
+export const metadata: Metadata = pageMetadata(
+  "/guides/how-to-make-qr-codes-in-bulk",
+  "How to Make QR Codes in Bulk – A Practical Guide",
+  "Learn how to turn a pasted list, CSV, or Excel file into a named batch of QR codes locally in your browser.",
+);
+
+export default function BulkHowToPage() {
+  return <ArticlePage artwork="batch" eyebrow="BULK QR WORKFLOW" title="How to make QR codes in bulk" current="How to make QR codes in bulk" parent={{ label: "Guides", href: "/guides" }} description="Use a list or spreadsheet as your source, map the right columns, preview a few codes, and download a named ZIP without uploading your data."
+    sections={[
+      { id: "before-you-start", title: "Before you start", children: <><p className="text-base leading-6 text-(--text-secondary)">Decide which value each QR code should contain and, if you need a tidy export, which value should become its filename. A header row helps when you use Excel or CSV.</p><GuideCallout>QR Studio processes pasted content and imported files in the browser. The current tool does not send the batch to a QR service.</GuideCallout><div className="grid gap-4 sm:grid-cols-3"><GuideStat icon={ListChecks} label="Input" value="List or sheet" /><GuideStat icon={QrCode} label="Output" value="PNG files" /><GuideStat icon={Archive} label="Download" value="One ZIP" /></div></> },
+      { id: "three-steps", title: "The three-step workflow", children: <ol className="grid gap-4 lg:grid-cols-3"><li className="rounded-3xl bg-(--surface-primary) p-6"><p className="text-xs font-bold text-(--action-primary)">01 / ADD</p><h3 className="mt-3 text-[22px] leading-7 font-bold">Paste or import</h3><p className="mt-3 text-base leading-6 text-(--text-secondary)">Paste one value per line, or select a CSV/XLSX file and choose its worksheet.</p></li><li className="rounded-3xl bg-(--surface-primary) p-6"><p className="text-xs font-bold text-(--action-primary)">02 / MAP</p><h3 className="mt-3 text-[22px] leading-7 font-bold">Review the rows</h3><p className="mt-3 text-base leading-6 text-(--text-secondary)">Choose QR content, optionally choose a filename column, and check the preview.</p></li><li className="rounded-3xl bg-(--surface-primary) p-6"><p className="text-xs font-bold text-(--action-primary)">03 / EXPORT</p><h3 className="mt-3 text-[22px] leading-7 font-bold">Generate and save</h3><p className="mt-3 text-base leading-6 text-(--text-secondary)">Set shared image options, generate with progress, and download a PNG or ZIP.</p></li></ol> },
+      { id: "quality-check", title: "Check the batch before printing", children: <><p className="text-base leading-6 text-(--text-secondary)">A generated image can still be wrong for the context where it will be used. Open one or two files, check the destination text, and scan a printed sample at its intended size and distance.</p><Checklist items={["Keep a four-module quiet zone.", "Use a dark foreground on a light background.", "Test a real printed sample before the full run.", "Split unusually large batches if the device needs more memory."]} /></> },
+      { id: "start-now", title: "Start with your source", children: <><p className="text-base leading-6 text-(--text-secondary)">Use the paste workflow for a short list, or map a spreadsheet when names and content already live in columns.</p><div className="grid gap-3 sm:grid-cols-2"><a href="/bulk-qr-code-generator" className="flex min-h-12 items-center justify-center rounded-2xl bg-(--action-primary) px-4 py-3 font-bold text-(--text-on-primary)">Open bulk generator</a><a href="/bulk-qr-code-generator-from-excel" className="flex min-h-12 items-center justify-center rounded-2xl outline outline-1 -outline-offset-1 outline-(--border-subtle) bg-(--surface-default) px-4 py-3 font-bold">Use Excel or CSV</a></div></> },
+    ]}
+    related={[{ label: "QR code print size", href: "/guides/qr-code-print-size" }, { label: "Error correction levels", href: "/guides/qr-code-error-correction" }]} />;
+}
