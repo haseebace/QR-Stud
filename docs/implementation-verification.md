@@ -11,7 +11,7 @@
 
 **Launch recommendation: NO-GO.**
 
-The local Next.js production build is static, the core QR generation path works in a Chromium production-browser smoke test, and the full automated test suite now passes. The public deployment now serves successfully on the apex, with `www` permanently redirecting to it; the launch soft batch cap is still pending, remaining SEO/setup artifacts are missing, and several human-only checks have not been completed.
+The local Next.js production build is static, the core QR generation path works in a Chromium production-browser smoke test, and the full automated test suite now passes. The public deployment now serves successfully on the apex, with `www` permanently redirecting to it. The manifest, theme color, branded 404, primary tool structured data, and home/tool social images are implemented; the launch soft batch cap, external SEO validation, and several human-only checks remain incomplete.
 
 ## Checks actually run
 
@@ -20,8 +20,8 @@ The local Next.js production build is static, the core QR generation path works 
 | `npm run lint` | PASS | Exit code 0 |
 | `npm run typecheck` | PASS | Exit code 0 |
 | `npm run build` | PASS | Next.js 16.4.0 build; public routes marked `○` static |
-| `npm run test:production` | PASS | Fresh build plus 19 production HTTP/static checks passed |
-| `npm test` | PASS | 194 passed across 15 suites, including 22 site-URL environment regression tests |
+| `npm run test:production` | PASS | Fresh build plus 20 production HTTP/static checks passed, including manifest, theme-color, supplied social-image, and branded-404 checks |
+| `npm test` | PASS | 198 passed across 15 suites, including manifest and supplied social-image metadata regression tests |
 | `git diff --check` | PASS | Exit code 0 |
 | Local browser smoke test | PARTIAL | Chromium production server at `http://localhost:3010`; real worker generated 3 PNG previews from URL, leading-zero, comma and emoji inputs; no console errors and no user-data network request observed |
 | Public domain | PASS | `https://qrstud.com/` returns 200 and the live app renders; `https://www.qrstud.com/` returns a permanent 308 to the apex; HTTP redirects to HTTPS; live `/robots.txt` and `/sitemap.xml` both return 200. |
@@ -29,8 +29,8 @@ The local Next.js production build is static, the core QR generation path works 
 ## Highest-priority blockers
 
 1. **The product has no tested launch batch cap.** Measure realistic batches in supported browsers/devices, choose a soft cap, enforce/show it, and update the copy that currently says testing is pending.
-2. **Remaining SEO/setup requirements are incomplete.** Add a manifest/theme color/custom 404, document the stack and SEO configuration, and add the required structured data/OG assets.
-3. **Required external evidence is missing.** Complete SERP/backlink research, real-device accessibility/performance checks, QR scan matrix testing, Search Console/Bing verification, Rich Results validation, and final Cloudflare/Vercel dashboard checks.
+2. **External SEO evidence is missing.** Validate structured data with Rich Results, complete SERP/backlink research, and finish Search Console/Bing verification.
+3. **Required human/device evidence is missing.** Complete real-device accessibility/performance checks, QR scan matrix testing, and final Cloudflare/Vercel dashboard checks.
 
 ## Status legend
 
@@ -52,10 +52,10 @@ The local Next.js production build is static, the core QR generation path works 
 | SET-04 | PASS | Build output marks public content routes static; `tests/production/site.test.ts` also verifies the prerender manifest. |
 | SET-05 | PASS | `.env.example` documents `NEXT_PUBLIC_SITE_URL`; `.gitignore` keeps private `.env*` files ignored while allowing the example. |
 | SET-06 | PASS | `lib/seo.ts` resolves and validates `process.env.NEXT_PUBLIC_SITE_URL` with the production fallback; metadata, sitemap, robots and JSON-LD consume the shared `SITE_URL`. Regression coverage: `tests/site-url.test.ts`. |
-| SET-07 | FAIL | `README.md` does not list QR/ZIP/CSV/XLSX libraries, licences or bundle sizes. |
-| SET-08 | FAIL | `README.md` is still the create-next-app template and does not explain run/build/deploy/SEO configuration. |
-| SET-09 | FAIL | `app/favicon.ico`, `app/icon.png` and `app/apple-icon.png` exist, but no manifest or theme color was found. |
-| SET-10 | FAIL | No custom `app/not-found.tsx`; the generated `_not-found` route is not a branded 404 linking to the main tool. |
+| SET-07 | PARTIAL | `README.md` now lists the QR/ZIP/CSV/XLSX libraries and package roles; licence and bundle-size inventory still needs to be recorded. |
+| SET-08 | PASS | `README.md` documents the product, stack, npm commands, environment contract, SEO configuration, routes, deployment, privacy model and known gaps. |
+| SET-09 | PASS | `app/manifest.ts` defines QR Stud metadata, icons, standalone display, background color and theme color; `app/layout.tsx` exports the matching light viewport theme color. |
+| SET-10 | PASS | `app/not-found.tsx` provides a branded 404 with a clear H1 and links to home and the bulk QR generator; production tests verify the 404 response and noindex. |
 
 ### §10.2 Scope and positioning
 
@@ -72,10 +72,15 @@ The local Next.js production build is static, the core QR generation path works 
 
 | ID(s) | Status | Evidence / fix |
 |---|---|---|
-| RES-01 | FAIL | Required `docs/keywords.csv` is absent; source material remains under `Keywords/`. |
-| RES-02 | PARTIAL | The PRD documents the duplicate-volume warning, but no repo research artifact or computed evidence was created. |
-| RES-03–RES-08 | NEEDS HUMAN | Require an SEO/backlink tool, country SERPs, competitor testing and additional keyword research. No completed `docs/` evidence exists. |
-| RES-09 | PARTIAL | The conflict is documented in `prd.md`, but not in the required `docs/` research notes with a post-launch resolution log. |
+| RES-01 | PASS | Required `docs/keywords.csv` now exists as the canonical 34-row copy of `docs/Keywords-qr-stud.csv`; the source filename is preserved. |
+| RES-02 | PASS | `docs/keyword-research.md` records the raw 195,220 sum, repeated-volume bucket warning, head/free bucket examples, and the rule not to add grouped variants mechanically. |
+| RES-03 | NEEDS HUMAN | `docs/keywords.csv` contains KD for only 4 of 34 rows; an SEO-tool pass is still required for every keyword assigned to a P0/P1 page. |
+| RES-04 | NEEDS HUMAN | `docs/serp-notes.md` preserves the existing worldwide/UK source snapshots and explicitly records the country-coverage gap; fresh country SERPs and top-10 URL/type tables are still required. |
+| RES-05 | NEEDS HUMAN | No backlink-tool export or referring-domain cross-check for QRExplore, BulkQR.com, and supertoolsonline is present. |
+| RES-06 | NEEDS HUMAN | No fresh hands-on competitor-tool test log covering caps, signup, privacy, UX gaps, and missing features is present. |
+| RES-07 | PARTIAL | `docs/keyword-research.md` records a provisional page map and the PRD's SERP-overlap rule, but pairwise SERP overlap has not been run. |
+| RES-08 | PARTIAL | `docs/keyword-research.md` identifies missing CSV-to-QR, Excel-to-QR, Google Sheets, barcode, and guide-topic research; those terms still need source-backed expansion. |
+| RES-09 | PASS | `docs/keyword-research.md` now records the 90.5K vs 1K/880 vs ~60-click conflict and a Search Console plan to resolve it after launch. |
 | RES-10 | NEEDS HUMAN | Requires Keyword Gap research. |
 
 ### §10.4 Information architecture and links
@@ -88,7 +93,7 @@ The local Next.js production build is static, the core QR generation path works 
 | IA-04 | PARTIAL | Main page covers options, logo/caption planning and download/online concepts, but the full variant audit is not recorded. |
 | IA-05 | PASS | Local route/link crawl confirms pillar ↔ spreadsheet links and tool/guide cross-links. |
 | IA-06 | PASS | Local rendered pages contain descriptive internal links; no “click here” links were found in the audited content. |
-| IA-07 | FAIL | Breadcrumb UI exists, but `WebApplication` and `BreadcrumbList` JSON-LD are not present on the main tool pages. |
+| IA-07 | PASS | Main bulk and Excel/CSV tool pages emit escaped `WebApplication` and `BreadcrumbList` JSON-LD alongside visible breadcrumbs. |
 | IA-08 | PARTIAL | Header navigation is present; the mobile footer omits some live tool/comparison routes. |
 | IA-09 | PASS | Tool pages include related tools/guides or related workflow cards. |
 | IA-10 | PASS | Local production crawl found no broken internal page or fragment destinations; footer links expose the live routes. |
@@ -155,16 +160,16 @@ The local Next.js production build is static, the core QR generation path works 
 | ID(s) | Status | Evidence / fix |
 |---|---|---|
 | NJ-01 | PASS | `app/layout.tsx` uses `next/font`, swap, `lang="en"` and `metadataBase` from the environment-backed shared `SITE_URL`. |
-| NJ-02 | PARTIAL | Per-page title/description/canonical/OG metadata exists; Twitter fields and OG images are missing. |
+| NJ-02 | PARTIAL | Per-page title/description/canonical/OG metadata exists, with the supplied 1200×630 JPEG and Twitter metadata for home and the primary bulk/Excel tools; editorial and secondary routes still use text-only social metadata. |
 | NJ-03 | FAIL | `app/bulk-qr-code-generator/page.tsx` and spreadsheet page import client tools directly; no `next/dynamic` reserved-height placeholder is used. |
 | NJ-04 | PASS | QR, ZIP, CSV and XLSX libraries are dynamically imported on use. |
 | NJ-05 | PASS | Production build plus Chromium production-server smoke test exercised the worker path successfully. Other browsers remain unverified. |
-| NJ-06 | FAIL | JSON-LD escaping works in `components/site/structured-data.tsx`, but the main tool pages lack the required `WebApplication` and `BreadcrumbList` schema. |
+| NJ-06 | PASS | JSON-LD escaping works in `components/site/structured-data.tsx`; both primary tool pages emit `WebApplication` and `BreadcrumbList` schema. |
 | NJ-07–NJ-08 | PASS | `app/sitemap.ts` uses deterministic `PUBLIC_ROUTES`; `app/robots.ts` allows all and points to the sitemap. |
-| NJ-09 | PARTIAL | Rendered artwork uses `next/image` dimensions and local tests validate delivery; the complete image audit and OG image requirement are not satisfied. |
+| NJ-09 | PARTIAL | Rendered artwork uses `next/image` dimensions and local tests validate delivery; the supplied social preview has a tested 1200×630 derivative, but the complete page-by-page image audit remains incomplete. |
 | NJ-10 | PASS | No third-party blocking scripts were found. |
 | NJ-11 | FAIL | Guides are static TSX pages; MDX is not configured. Shared editorial components are used, but the required content structure is absent. |
-| NJ-12 | FAIL | No 1200×630 home/tool OG images or metadata references were found. |
+| NJ-12 | PASS | Home, bulk-generator, and Excel/CSV routes provide the supplied 1200×630 Open Graph and Twitter image with alt text and metadata references. |
 | NJ-13 | PARTIAL | UI strings are hard-coded across components rather than centralized/extraction-ready. |
 | NJ-14–NJ-19 | PASS | Local production HTML contains text/H1/metadata/JSON-LD without JS; build output is static and no SEO content is hidden behind `ssr:false`. |
 | NJ-20 | NEEDS HUMAN | Search Console live URL Inspection and screenshots were not possible. |
@@ -179,7 +184,7 @@ The local Next.js production build is static, the core QR generation path works 
 | PIL-08 | PASS | Comparison table is explicitly framed as static-vs-dynamic categories and avoids unverified vendor claims. |
 | PIL-09 | PARTIAL | Print/scanning advice exists, but original test data is marked pending. |
 | PIL-10–PIL-12 | PASS | Required FAQ topics, related links and footer attribution/legal links are present. |
-| PIL-13 | PARTIAL | Local page structure passes, but schema, OG, cap and launch-domain requirements remain incomplete. |
+| PIL-13 | PARTIAL | Local page structure, primary tool schema, OG image, and launch-domain checks pass; batch-cap measurement and external SEO validation remain incomplete. |
 
 ### Page-specific checks
 
@@ -216,8 +221,8 @@ The local Next.js production build is static, the core QR generation path works 
 | T-08–T-10 | PASS locally | Heading structure, ordered sections and above-fold tool are present in the local render; no full visual audit was completed. |
 | T-11 | PASS locally | Internal-link crawl found working contextual links and fragments. |
 | T-12 | PARTIAL | Authoritative DENSO links exist on guides; not every page has an external source where one might help. |
-| T-13 | PARTIAL | Local artwork delivery is tested; OG image and complete page-by-page image audit remain incomplete. |
-| T-14–T-15 | FAIL | JSON-LD parses locally, but tool schemas, Twitter tags and 1200×630 OG images are missing. |
+| T-13 | PARTIAL | Local artwork delivery and the supplied 1200×630 social image derivative are tested; a complete page-by-page image audit remains incomplete. |
+| T-14–T-15 | PARTIAL | JSON-LD parses locally and primary tool schemas/Twitter tags/the supplied 1200×630 OG image are present; secondary routes still need complete social metadata coverage and external validation. |
 | T-16 | PARTIAL | Local and public sitemap/robots checks pass; complete per-page public noindex/canonical verification is still not evidenced. |
 | T-17 | PASS | Visible FAQ content exists where specified. |
 | T-18 | PARTIAL | Samples and practical guidance exist; original scan/benchmark information gain is pending. |
@@ -247,7 +252,7 @@ The local Next.js production build is static, the core QR generation path works 
 |---|---|---|
 | PH0-01 | FAIL | RES-01–RES-10 are not complete. |
 | PH0-02 | PARTIAL | Domain is active and serving on the apex with the required `www` redirect; Cloudflare state and final account configuration remain unverified. |
-| PH1-01–PH1-02 | FAIL | The automated suite now passes, but launch/domain/SEO/product blockers remain. |
+| PH1-01–PH1-02 | FAIL | The automated suite now passes, but launch/batch-cap, external SEO, and product blockers remain. |
 | PH1-03–PH1-04 | NEEDS HUMAN | Search Console/Bing submission and baseline field CWV require deployment/accounts. |
 | PH2-01–PH2-02 | PASS locally | Excel/CSV page, samples, FAQ and three guide routes exist and link locally. |
 | PH2-03 | FAIL | No outreach log exists. |
@@ -269,18 +274,18 @@ The checklist is reported with identical-evidence IDs grouped into rows above. A
 
 | Status | Count | Meaning |
 |---|---:|---|
-| PASS | 38 | Verified locally or in source/runtime checks. |
-| PARTIAL | 36 | Some implementation/evidence exists, but the full acceptance condition is incomplete. |
-| FAIL | 25 | A required condition is absent, contradicted, or blocked by the current deployment. |
-| NEEDS HUMAN | 21 | Requires external tools, credentials, real devices or production access. |
+| PASS | 47 | Verified locally or in source/runtime checks. |
+| PARTIAL | 37 | Some implementation/evidence exists, but the full acceptance condition is incomplete. |
+| FAIL | 17 | A required condition is absent, contradicted, or blocked by the current deployment. |
+| NEEDS HUMAN | 24 | Requires external tools, credentials, real devices or production access. |
 | N/A | 4 | Intentionally outside the current phase. |
 
 These counts are **evidence-group counts**, not a claim that every individual checklist ID has the same weight; grouped rows are labelled in the tables above.
 
 ### Exact next fixes
 
-1. Add a custom 404, web manifest, theme color, OG images, tool `WebApplication`/`BreadcrumbList` schema and the `next/dynamic` tool placeholder.
-2. Decide whether barcode/vCard/comparison routes are launch content. If not fully implemented, remove them from navigation/sitemap or set them to `noindex`.
-3. Measure batch performance and scan correctness across browsers; set and display a tested soft cap.
-4. Confirm the Vercel dashboard shows both custom domains as valid and verify the Cloudflare/DNS account configuration.
-5. Complete the human/external checklist: real support identity/contact, SEO research docs, Search Console/Bing, Rich Results, Lighthouse/CWV, accessibility, multi-browser/device checks and outreach/AI-visibility logs.
+1. Record licence/bundle-size evidence and decide whether barcode/vCard/comparison routes are launch content. If not fully implemented, remove them from navigation/sitemap or set them to `noindex`.
+2. Measure batch performance and scan correctness across browsers; set and display a tested soft cap.
+3. Complete the remaining keyword/SEO research: KD, country SERPs, SERP overlap, backlink exports, competitor sessions, missing query families, and Keyword Gap.
+4. Validate structured data with Rich Results and complete Search Console/Bing, Lighthouse/CWV, accessibility, multi-browser/device, and Cloudflare/Vercel checks.
+5. Complete the human/external checklist: real support identity/contact, outreach/AI-visibility logs, and privacy review of the configured analytics.

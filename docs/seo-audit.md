@@ -5,13 +5,13 @@
 **Audit date:** 8 October 2026  
 **Scope:** App Router routing, static rendering, metadata, sitemap, robots, internal navigation, guide/article on-page SEO, and deployment configuration
 
-**Status update:** Code fixes verified against the local production build on 8 October 2026. Production-domain verification and search-engine submissions remain outstanding. Original audit evidence below is retained as historical context.
+**Status update:** Code fixes verified against the local production build on 8 October 2026. Public HTTP checks also observed the apex deployment and host redirects, but search-engine submissions, structured-data validation, and field Core Web Vitals remain outstanding. Original audit evidence below is retained as historical context.
 
 ## Executive summary
 
 The application uses the Next.js App Router and its primary routes are statically prerendered successfully. The production build, lint check, and TypeScript check pass.
 
-The sitemap, robots handler, production `metadataBase`, per-page canonicals, and Open Graph URLs are now implemented. All 13 public pages returned 200 in the local production-build crawl. Production deployment, preferred-host/HTTPS redirects, structured-data validation, and search-engine verification still need independent confirmation before launch.
+The sitemap, robots handler, production `metadataBase`, per-page canonicals, and Open Graph URLs are now implemented. All 13 public pages returned 200 in the local production-build crawl, and public HTTP checks observed the apex deployment with the expected host redirects. Structured-data validation, field Core Web Vitals, and search-engine verification still need independent confirmation before launch.
 
 ## Findings
 
@@ -127,10 +127,10 @@ The current configuration is compatible with a GitHub-to-Vercel deployment. Verc
 - [x] Add self-canonicals and Open Graph URLs to all 13 public pages
 - [x] Confirm legal-page canonicals resolve to `https://qrstud.com/...` in the rendered local production build
 - [x] Check internal page links, section anchors, and sample-download destinations locally
-- [ ] Connect the GitHub repository to Vercel
-- [ ] Add `qrstud.com` as the Vercel production domain
-- [ ] Configure the preferred host and HTTPS redirects
-- [ ] Verify `/sitemap.xml` and `/robots.txt` on the deployed domain
+- [x] Connect the GitHub repository to Vercel
+- [x] Add `qrstud.com` as the Vercel production domain
+- [x] Configure the preferred host and HTTPS redirects
+- [x] Verify `/sitemap.xml` and `/robots.txt` on the deployed domain
 - [ ] Submit the sitemap in Google Search Console and Bing Webmaster Tools
 - [ ] Run URL Inspection on the home page and primary tool pages
 - [ ] Validate structured data and mobile Core Web Vitals after deployment

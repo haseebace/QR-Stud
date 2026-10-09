@@ -7,7 +7,8 @@ QR Stud is an English-first, SEO-focused tools site for generating QR codes in b
 - Input text and files are parsed in the browser.
 - QR encoding, PNG rendering, and ZIP creation happen on the user's device.
 - The application has no backend API, database, authentication, payments, server-side uploads, or QR service.
-- User input is not automatically persisted or sent to analytics, logs, or third parties.
+- QR payloads, imported file contents, filenames, spreadsheet headers, and contact data are not sent to analytics, logs, or third parties.
+- Optional browser analytics is configured through PostHog and Vercel Analytics. It records privacy-reviewed workflow events and anonymous page-performance data, not QR or file contents; verify the deployment environment and privacy notice before launch.
 - CSV and XLSX uploads accept `.csv` and `.xlsx`; legacy `.xls` files are not supported.
 - Generated filenames are sanitized and duplicate names receive deterministic suffixes.
 
@@ -15,22 +16,22 @@ QR Stud is an English-first, SEO-focused tools site for generating QR codes in b
 
 The project uses the Next.js App Router with strict TypeScript, the root-level `app/` directory, and the `@/*` import alias.
 
-| Package | Role |
-| --- | --- |
-| Next.js `16.4.0` | App Router, static page rendering, metadata routes, and production build/server |
-| React / React DOM `19.3.0` | UI rendering and client-side interactive tool islands |
-| TypeScript `^5` | Static type checking |
-| Tailwind CSS `^4` and `@tailwindcss/turbopack` | Styling and the Tailwind Turbopack loader |
-| `qrcode` `^1.5.4` | QR module encoding; loaded when generation starts |
-| `jszip` `^3.10.2` | Creates the downloadable PNG ZIP |
-| `papaparse` `^5.7.0` | Parses CSV input in the browser |
-| `read-excel-file` `^9.3.12` | Reads XLSX worksheets in the browser |
-| Framer Motion `^14.0.0` | UI transitions and reduced-motion-aware animation |
-| `lucide-react` `^1.52.0` | Interface icons |
-| Vitest `^4.0.18` | Unit, boundary, integration, and production-response tests |
-| React Testing Library `^16.3.3`, user-event, jest-dom, and jsdom | React interaction tests and DOM assertions |
-| `jsqr` `^1.4.0` and `pngjs` `^7.0.0` | Test-only decoding and inspection of generated PNG bytes |
-| ESLint `^9` and `eslint-config-next` `16.4.0` | Linting |
+| Package                                                          | Role                                                                            |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Next.js `16.4.0`                                                 | App Router, static page rendering, metadata routes, and production build/server |
+| React / React DOM `19.3.0`                                       | UI rendering and client-side interactive tool islands                           |
+| TypeScript `^5`                                                  | Static type checking                                                            |
+| Tailwind CSS `^4` and `@tailwindcss/turbopack`                   | Styling and the Tailwind Turbopack loader                                       |
+| `qrcode` `^1.5.4`                                                | QR module encoding; loaded when generation starts                               |
+| `jszip` `^3.10.2`                                                | Creates the downloadable PNG ZIP                                                |
+| `papaparse` `^5.7.0`                                             | Parses CSV input in the browser                                                 |
+| `read-excel-file` `^9.3.12`                                      | Reads XLSX worksheets in the browser                                            |
+| Framer Motion `^14.0.0`                                          | UI transitions and reduced-motion-aware animation                               |
+| `lucide-react` `^1.52.0`                                         | Interface icons                                                                 |
+| Vitest `^4.0.18`                                                 | Unit, boundary, integration, and production-response tests                      |
+| React Testing Library `^16.3.3`, user-event, jest-dom, and jsdom | React interaction tests and DOM assertions                                      |
+| `jsqr` `^1.4.0` and `pngjs` `^7.0.0`                             | Test-only decoding and inspection of generated PNG bytes                        |
+| ESLint `^9` and `eslint-config-next` `16.4.0`                    | Linting                                                                         |
 
 QR and ZIP libraries are dynamically imported for the generation path. Batch generation uses a native dedicated Web Worker when `Worker` and `OffscreenCanvas` are available, with a yielding main-thread fallback otherwise.
 
@@ -46,13 +47,15 @@ npm run dev
 
 Open `http://localhost:3000` unless Next.js reports another port.
 
-`.env.example` contains the only current environment setting:
+`.env.example` documents the current public build-time settings:
 
 ```text
 NEXT_PUBLIC_SITE_URL=https://qrstud.com
+NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN=your_posthog_project_token_here
+NEXT_PUBLIC_POSTHOG_HOST=https://eu.i.posthog.com
 ```
 
-`NEXT_PUBLIC_SITE_URL` must be an absolute HTTP(S) origin with no path, query, fragment, credentials, or trailing content beyond an optional root slash. It is a public build-time value, not a secret. If it is unset, the application uses `https://qrstud.com`; rebuild after changing it.
+`NEXT_PUBLIC_SITE_URL` must be an absolute HTTP(S) origin with no path, query, fragment, credentials, or trailing content beyond an optional root slash. It is a public build-time value, not a secret. If it is unset, the application uses `https://qrstud.com`; rebuild after changing it. PostHog variables are also public client configuration; do not put private credentials in `NEXT_PUBLIC_` variables.
 
 ## npm commands
 
@@ -92,9 +95,9 @@ the commit hook.
 - Page metadata helpers for descriptions, self-referencing canonicals, and matching Open Graph URLs.
 - `app/robots.ts` for the sitemap URL. All user agents are allowed; retrieval crawlers are not blocked.
 - `app/sitemap.ts` for absolute URLs and deterministic editorial `lastModified` dates.
-- `components/site/structured-data.tsx` and `lib/article-seo.ts` for escaped JSON-LD used by public pages and editorial content, including application, breadcrumb, and article data where applicable.
+- `components/site/structured-data.tsx` and `lib/article-seo.ts` for escaped JSON-LD used by public pages and editorial content, including `WebApplication`, `BreadcrumbList`, and article data where applicable.
 
-The current public-route inventory contains 13 statically prerendered routes. The repository includes `app/favicon.ico`, `app/icon.png`, and `app/apple-icon.png`. A web app manifest and dedicated Open Graph image assets are not currently implemented; page metadata currently provides Open Graph URL, title, description, and site name without an `og:image` declaration.
+The current public-route inventory contains 13 statically prerendered routes. The repository includes `app/favicon.ico`, `app/icon.png`, `app/apple-icon.png`, a generated `app/manifest.ts`, a light `themeColor` viewport declaration, and a 1200×630 derivative of the supplied social preview at `public/og/qr-stud-bulk-qr-codes.jpg`, used by the home page and primary bulk/Excel tools for Open Graph and Twitter cards. Tool pages emit `WebApplication` and `BreadcrumbList` JSON-LD; editorial pages emit article and breadcrumb data where applicable.
 
 ## Current routes
 
@@ -128,6 +131,6 @@ The local production build and automated tests cover the implemented workflows a
 - Structured data still needs external Rich Results validation, and Google Search Console/Bing Webmaster Tools setup and sitemap submission remain outstanding.
 - Barcode generation is intentionally not implemented. SVG output, logos, captions, PDF labels, and spreadsheet vCard batches are outside the current MVP; vCard currently supports one contact.
 - About, Privacy, and Contact pages still need final operator and support details.
-- A web manifest and dedicated Open Graph image assets still need to be added if they are required for launch.
+- The supplied social preview image is available at `public/Designing_social_preview_image_2K_20261009210451.jpg`; its 1200×630 derivative is used for the home page and primary bulk/Excel tools. Additional route-specific social images can be added if social sharing coverage expands.
 
 The footer includes the required attribution that “QR Code” is a registered trademark of Denso Wave Incorporated, without implying affiliation.
