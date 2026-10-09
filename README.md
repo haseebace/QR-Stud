@@ -10,7 +10,7 @@ QR Stud is an English-first, SEO-focused tools site for generating QR codes in b
 - QR encoding, PNG rendering, and ZIP creation happen on the user's device.
 - The application has no backend API, database, authentication, payments, server-side uploads, or QR service.
 - QR payloads, imported file contents, filenames, spreadsheet headers, and contact data are not sent to analytics, logs, or third parties.
-- Optional browser analytics is configured through PostHog and Vercel Analytics. It records privacy-reviewed workflow events and anonymous page-performance data, not QR or file contents; verify the deployment environment and privacy notice before launch.
+- Optional browser analytics is configured through PostHog. It records privacy-reviewed workflow events and anonymous page-performance data, not QR or file contents; verify the deployment environment and privacy notice before launch.
 - CSV and XLSX uploads accept `.csv` and `.xlsx`; legacy `.xls` files are not supported.
 - Generated filenames are sanitized and duplicate names receive deterministic suffixes.
 
