@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics } from "@vercel/analytics/next";
 import { MotionConfig } from "framer-motion";
 import { SITE_URL } from "@/lib/seo";
 import { Plus_Jakarta_Sans } from "next/font/google";
