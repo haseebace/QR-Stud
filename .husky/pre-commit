@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+
+set -eu
+
+printf '%s\n' 'Running staged-file checks...'
+npx lint-staged

@@ -66,6 +66,24 @@ npm run build               # production build
 npm run start               # serve a completed production build
 ```
 
+## Local Git hooks
+
+Husky installs the repository hooks through the npm `prepare` script. The fast
+`pre-commit` hook runs `lint-staged`, which applies ESLint fixes and Prettier
+only to staged source and documentation files. The `pre-push` hook runs the
+full Vitest suite, strict TypeScript checking, and the Next.js production
+build; any failure blocks the push.
+
+```bash
+npm install                  # installs dependencies and enables Husky
+npx lint-staged              # manually run staged-file checks
+npm run test:ci              # the full single-run Vitest command used by pre-push
+```
+
+Vitest 4 is configured with `vitest run`; its installed CLI does not support
+the older `--related` flag, so related-test mode is intentionally not used in
+the commit hook.
+
 ## SEO configuration
 
 `lib/seo.ts` is the shared source of truth for `SITE_URL` and the explicit public-route inventory. `SITE_URL` validates `NEXT_PUBLIC_SITE_URL` and supplies the fallback production origin. It is used by:

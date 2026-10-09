@@ -1,0 +1,23 @@
+#!/usr/bin/env sh
+
+set -eu
+
+run_check() {
+  label="$1"
+  shift
+
+  printf 'Running %s...\n' "$label"
+  if "$@"; then
+    printf '%s\n' "✓ $label passed"
+  else
+    status=$?
+    printf '%s\n' "✗ $label failed; push blocked"
+    exit "$status"
+  fi
+}
+
+run_check 'Vitest' npm run test:ci
+run_check 'TypeScript typecheck' npm run typecheck
+run_check 'Next.js production build' npm run build
+
+printf '%s\n' 'All pre-push checks passed.'
