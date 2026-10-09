@@ -11,8 +11,7 @@ const headingClass = "text-[32px] leading-10 font-bold text-(--text-primary)";
 const titleClass = "text-[22px] leading-7 font-bold text-(--text-primary)";
 const bodyClass = "text-base leading-6 text-(--text-secondary)";
 const insetBorderClass = "outline outline-1 -outline-offset-1 outline-(--border-subtle)";
-const dividerClass = "relative after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-(--border-subtle)";
-const cardClass = `flex min-w-0 flex-col gap-4 rounded-3xl ${insetBorderClass} bg-(--surface-default) p-6 lg:p-8`;
+const cardClass = "flex min-w-0 flex-col gap-4 rounded-3xl bg-(--surface-default) p-6 lg:p-8";
 const buttonClass = `inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl ${insetBorderClass} bg-(--surface-default) px-4 py-3 text-sm leading-6 font-bold text-(--text-primary) hover:bg-(--surface-subtle) lg:text-base`;
 
 function Section({ id, children }: { id?: string; children: ReactNode }) {
@@ -27,7 +26,7 @@ function Comparison() {
     ["Content privacy", "Local processing", "Review upload/storage policy", "Local processing", "Review storage policy"],
   ];
   return (
-    <div className={`rounded-3xl ${insetBorderClass} bg-(--surface-default) p-4 lg:p-6`}>
+    <div className="rounded-3xl bg-(--surface-default) p-4 lg:p-6">
       <div className="flex flex-col gap-2 rounded-2xl bg-(--surface-primary) p-4 lg:hidden">
         <p className="text-xs leading-4 text-(--action-primary)">STATIC VS DYNAMIC</p>
         <h3 className={titleClass}>Different tools, different jobs.</h3>
@@ -53,8 +52,8 @@ function Comparison() {
         </tbody>
       </table>
       <dl className="lg:hidden">
-        {rows.map(([label, , , local, paid], index) => (
-          <div key={label} className={`flex flex-col gap-4 py-4 ${index < rows.length - 1 ? dividerClass : ""}`}>
+          {rows.map(([label, , , local, paid]) => (
+            <div key={label} className="flex flex-col gap-4 py-4">
             <dt className="text-base leading-6 font-bold text-(--text-primary)">{label}</dt>
             <dd className="grid grid-cols-2 gap-4 text-sm leading-6 text-(--text-secondary)">
               <p><span className="block">This tool</span><span className="text-(--action-primary)">{local}</span></p>
@@ -85,9 +84,9 @@ function BulkFaq() {
           <p className={bodyClass}>The launch soft cap will be set after browser testing.</p>
         </div>
       </div>
-      <div className={`min-w-0 flex-1 rounded-3xl ${insetBorderClass} bg-(--surface-default) p-6 lg:p-8`}>
+      <div className="min-w-0 flex-1 rounded-3xl bg-(--surface-default) p-6 lg:p-8">
         {answers.map(([question, answer], index) => (
-          <details key={question} open={index === 0} className={`group ${dividerClass}`}>
+          <details key={question} open={index === 0} className="group">
             <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-base leading-6 font-bold text-(--text-primary) group-open:lg:min-h-0 group-open:lg:pb-2 [&::-webkit-details-marker]:hidden">
               {question}<Plus aria-hidden="true" className="size-6 shrink-0 text-(--text-secondary) group-open:hidden" />
             </summary>
@@ -135,8 +134,8 @@ export function BulkQrContent() {
              <h3 className={titleClass}>Colour and format</h3>
              <p className={bodyClass}>Use strong contrast for easier scanning. PNG is available now; SVG export is planned.</p>
             <div className="flex min-h-20 items-center gap-4 rounded-2xl bg-(--surface-canvas) p-4 lg:min-h-24 lg:bg-(--surface-default)">
-              <span aria-label="Dark foreground" className="size-12 shrink-0 rounded-2xl border border-(--border-subtle) bg-(--action-primary)" />
-              <span aria-label="Light background" className="size-12 shrink-0 rounded-2xl border border-(--border-subtle) bg-(--surface-default)" />
+              <span aria-label="Dark foreground" className="size-12 shrink-0 rounded-2xl bg-(--action-primary)" />
+              <span aria-label="Light background" className="size-12 shrink-0 rounded-2xl bg-(--surface-default)" />
               <p className="text-sm leading-6 text-(--text-secondary) lg:text-xs lg:leading-4">PNG now<br />SVG planned</p>
             </div>
           </article>
@@ -180,8 +179,8 @@ export function BulkQrContent() {
           <div className="flex flex-col gap-2 rounded-3xl bg-(--surface-default) p-4 lg:hidden">
             <p className="text-xs leading-4 font-bold text-(--action-primary)">EXAMPLE · LABELS.XLSX</p>
             <dl className="flex flex-col gap-2 text-(--text-secondary)">
-              <div className={`flex flex-col gap-1 ${dividerClass} py-3`}><dt className="text-xs leading-4">Content column</dt><dd className="text-sm leading-6">example.com/item/01</dd></div>
-              <div className={`flex flex-col gap-1 ${dividerClass} py-3`}><dt className="text-xs leading-4">Filename column</dt><dd className="text-sm leading-6">asset-001.png</dd></div>
+              <div className="flex flex-col gap-1 py-3"><dt className="text-xs leading-4">Content column</dt><dd className="text-sm leading-6">example.com/item/01</dd></div>
+              <div className="flex flex-col gap-1 py-3"><dt className="text-xs leading-4">Filename column</dt><dd className="text-sm leading-6">asset-001.png</dd></div>
             </dl>
           </div>
         </div>
@@ -195,11 +194,11 @@ export function BulkQrContent() {
              { title: "Inventory and packaging", description: "Label assets, products, packages, and item-specific records.", file: "asset-tag-001.png", Icon: Package },
              { title: "Menus and marketing", description: "Share location menus, campaign pages, and useful destination links.", file: "menu-location-001.png", Icon: Utensils },
           ].map(({ title, description, file, Icon }, index) => (
-            <article key={title} className={`flex flex-col gap-2 ${dividerClass} py-4 lg:gap-4 lg:rounded-3xl lg:p-6 lg:after:hidden ${index === 1 ? "lg:bg-(--surface-subtle)" : "lg:bg-(--surface-default)"}`}>
+            <article key={title} className={`flex flex-col gap-2 py-4 lg:gap-4 lg:rounded-3xl lg:p-6 ${index === 1 ? "lg:bg-(--surface-subtle)" : "lg:bg-(--surface-default)"}`}>
               <Icon aria-hidden="true" className="size-6 text-(--action-primary) lg:size-8" />
               <h3 className={titleClass}>{title}</h3>
               <p className={bodyClass}>{description}</p>
-              <p className="relative hidden items-center gap-2 py-3 text-xs leading-4 text-(--text-secondary) before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-(--border-subtle) lg:flex"><FileImage aria-hidden="true" className="size-6" />{file}</p>
+              <p className="hidden items-center gap-2 py-3 text-xs leading-4 text-(--text-secondary) lg:flex"><FileImage aria-hidden="true" className="size-6" />{file}</p>
             </article>
           ))}
         </div>
@@ -227,7 +226,7 @@ export function BulkQrContent() {
 
       <Section id="print-tips">
          <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
-          <div className={`flex flex-col gap-6 rounded-3xl ${insetBorderClass} bg-(--surface-default) p-6 lg:w-[min(768px,60%)] lg:shrink-0 lg:outline-0 lg:bg-(--surface-subtle) lg:p-8`}>
+          <div className="flex flex-col gap-6 rounded-3xl bg-(--surface-default) p-6 lg:w-[min(768px,60%)] lg:shrink-0 lg:bg-(--surface-subtle) lg:p-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
               <ArtworkIcon name="printSize" size={64} />
                <h2 className={`min-w-0 ${headingClass}`}>Print a code you can scan.</h2>

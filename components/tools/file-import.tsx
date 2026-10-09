@@ -37,7 +37,7 @@ export function FileImport({ onContinue, onReset, compact = false }: { onContinu
   }
   return <div className="flex min-w-0 flex-col gap-4 lg:gap-6">
      {!compact && <h2 className="text-[22px] leading-7 font-bold">01 / Import your Excel or CSV file</h2>}
-    <div onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); void load(e.dataTransfer.files[0]); }} className="flex flex-col items-start gap-2 rounded-[var(--radius-xl)] outline outline-1 -outline-offset-1 outline-[var(--border-subtle)] bg-[var(--surface-canvas)] p-4 text-left lg:items-center lg:gap-4 lg:p-8 lg:text-center">
+    <div onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); void load(e.dataTransfer.files[0]); }} className="flex flex-col items-start gap-2 rounded-[var(--radius-xl)] bg-[var(--surface-canvas)] p-4 text-left lg:items-center lg:gap-4 lg:p-8 lg:text-center">
       <ArtworkIcon name="upload" size={80} />
        <h3 className="w-full text-[22px] leading-7 font-bold">{busy ? "Reading your file…" : <><span className="lg:hidden">Choose an Excel or CSV file</span><span className="hidden lg:inline">Drop a CSV or Excel file here</span></>}</h3>
       <input ref={fileInput} type="file" accept=".csv,.xlsx" aria-label="Choose CSV or Excel file" className="sr-only" onChange={e => void load(e.target.files?.[0])} />
@@ -61,14 +61,14 @@ export function FileImport({ onContinue, onReset, compact = false }: { onContinu
       </SelectField>
     </div>
     {!compact && <h2 className="text-[22px] leading-7 font-bold">02 / Check the data</h2>}
-     {!sheet && <p className="rounded-[var(--radius-xl)] outline outline-1 -outline-offset-1 outline-[var(--border-subtle)] bg-[var(--surface-canvas)] p-4 text-sm leading-6 text-[var(--text-secondary)]">Choose a file or use the sample spreadsheet to map your QR content and file names.</p>}
-    {sheet && <div className="hidden overflow-x-auto rounded-[var(--radius-xl)] outline outline-1 -outline-offset-1 outline-[var(--border-subtle)] lg:block">
-      <table className="w-full table-fixed text-left"><caption className="sr-only">First five mapped rows</caption>
-        <thead className="bg-[var(--surface-subtle)]"><tr className="relative after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-[var(--border-subtle)]"><th className="w-[72px] p-4">Row</th><th className="p-4">{sheet?.headers[nameColumn] ?? "File name"}</th><th className="p-4">{sheet?.headers[contentColumn] ?? "QR content"}</th><th className="w-[128px] p-4">Status</th></tr></thead>
-        <tbody>{mapped.slice(0, 5).map((r, i) => <tr key={r.row} className="relative after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-[var(--border-subtle)]"><td className="p-4 text-right">{i + 1}</td><td className="break-words p-4">{r.name || `qr-${i + 1}`}</td><td className="break-all p-4">{r.content || "Empty"}</td><td className="p-4 text-[var(--action-primary)]">{r.content ? "Ready" : "Skipped"}</td></tr>)}</tbody>
+     {!sheet && <p className="rounded-[var(--radius-xl)] bg-[var(--surface-canvas)] p-4 text-sm leading-6 text-[var(--text-secondary)]">Choose a file or use the sample spreadsheet to map your QR content and file names.</p>}
+     {sheet && <div className="hidden overflow-x-auto rounded-[var(--radius-xl)] lg:block">
+       <table className="w-full table-fixed text-left"><caption className="sr-only">First five mapped rows</caption>
+         <thead className="bg-[var(--surface-subtle)]"><tr><th className="w-[72px] p-4">Row</th><th className="p-4">{sheet?.headers[nameColumn] ?? "File name"}</th><th className="p-4">{sheet?.headers[contentColumn] ?? "QR content"}</th><th className="w-[128px] p-4">Status</th></tr></thead>
+         <tbody>{mapped.slice(0, 5).map((r, i) => <tr key={r.row}><td className="p-4 text-right">{i + 1}</td><td className="break-words p-4">{r.name || `qr-${i + 1}`}</td><td className="break-all p-4">{r.content || "Empty"}</td><td className="p-4 text-[var(--action-primary)]">{r.content ? "Ready" : "Skipped"}</td></tr>)}</tbody>
       </table>
     </div>}
-    {sheet && <div className="flex flex-col gap-4 lg:hidden">{mapped.slice(0, 3).map((r, i) => <div key={r.row} className="flex flex-col gap-3 rounded-[var(--radius-xl)] outline outline-1 -outline-offset-1 outline-[var(--border-subtle)] bg-[var(--surface-canvas)] p-4">
+     {sheet && <div className="flex flex-col gap-4 lg:hidden">{mapped.slice(0, 3).map((r, i) => <div key={r.row} className="flex flex-col gap-3 rounded-[var(--radius-xl)] bg-[var(--surface-canvas)] p-4">
       <p className="text-xs leading-4 font-bold text-[var(--action-primary)]">ROW {String(i + 1).padStart(2, "0")} / {r.content ? "READY" : "SKIPPED"}</p>
       <div className="flex flex-col gap-1"><p className="text-xs leading-4 font-bold text-[var(--text-secondary)]">File name</p><p className="break-words text-sm leading-6">{r.name}</p></div>
       <div className="flex flex-col gap-1"><p className="text-xs leading-4 font-bold text-[var(--text-secondary)]">QR content</p><p className="break-all text-sm leading-6">{r.content || "Empty"}</p></div>

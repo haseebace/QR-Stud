@@ -9,7 +9,7 @@
   --text-secondary: #565f58;
   --text-on-primary: #ffffff;
   --action-primary: #315a4a;
-  --border-subtle: #d9ddd5;
+  --border-subtle: rgb(217 221 213 / 100%);
   --status-error: #943b32;
   --status-error-surface: #f8ebe8;
   --status-warning: #79551e;

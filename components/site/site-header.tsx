@@ -32,7 +32,7 @@ export function SiteHeader() {
     setOpen(true);
   };
 
-  return <header className="relative w-full after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-[var(--border-subtle)]">
+  return <header className="relative w-full">
     <div className="mx-auto flex min-h-20 w-full max-w-[1440px] items-center justify-between gap-6 px-6 py-4 lg:min-h-24 lg:px-8 lg:py-6">
        <Link href="/" className="flex min-h-12 items-center gap-3 py-2" onClick={closeMenu}>
          <Image
@@ -58,7 +58,7 @@ export function SiteHeader() {
        </motion.button>
      </div>
      {(open || closing) && <motion.nav id="mobile-navigation" aria-label="Mobile navigation" aria-hidden={!open} className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 px-6 pt-2 pb-6 lg:hidden" initial={{ opacity: 0, y: -8 }} animate={open ? { opacity: 1, y: 0 } : { opacity: 0, y: -8 }} onAnimationComplete={() => { if (!open) setClosing(false); }} transition={{ duration: 0.2, ease: "easeOut" }}>
-         {[...links.slice(0, 2), ["From Excel & CSV", "/bulk-qr-code-generator-from-excel"], links[2]].map(([label, href]) => <Link key={label} href={href} onClick={closeMenu} className="flex min-h-12 items-center rounded-2xl border-b border-[var(--border-subtle)] py-3">{label}</Link>)}
+          {[...links.slice(0, 2), ["From Excel & CSV", "/bulk-qr-code-generator-from-excel"], links[2]].map(([label, href]) => <Link key={label} href={href} onClick={closeMenu} className="flex min-h-12 items-center rounded-2xl py-3">{label}</Link>)}
          <ButtonLink href="/bulk-qr-code-generator" onClick={closeMenu}>Start generating</ButtonLink>
        </motion.nav>}
    </header>;

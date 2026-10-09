@@ -11,11 +11,10 @@ const headingClass = "text-[32px] leading-10 font-bold text-(--text-primary)";
 const titleClass = "text-[22px] leading-7 font-bold text-(--text-primary)";
 const bodyClass = "text-sm leading-6 text-(--text-secondary) lg:text-base";
 const insetBorderClass = "outline outline-1 -outline-offset-1 outline-(--border-subtle)";
-const dividerClass = "relative after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-(--border-subtle)";
-const cardClass = `flex min-w-0 flex-col gap-3 rounded-3xl ${insetBorderClass} bg-(--surface-default) p-6 lg:gap-4`;
-const miniClass = `flex flex-col gap-1 rounded-2xl ${insetBorderClass} bg-(--surface-canvas) p-4 text-sm leading-6 lg:gap-3 lg:text-xs lg:leading-4`;
+const cardClass = "flex min-w-0 flex-col gap-3 rounded-3xl bg-(--surface-default) p-6 lg:gap-4";
+const miniClass = "flex flex-col gap-1 rounded-2xl bg-(--surface-canvas) p-4 text-sm leading-6 lg:gap-3 lg:text-xs lg:leading-4";
 const eyebrowClass = "text-xs leading-4 font-bold text-(--action-primary)";
-const primaryButton = `inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl ${insetBorderClass} bg-(--action-primary) px-4 py-3 text-sm leading-6 font-bold text-(--text-on-primary) hover:opacity-90 lg:text-base`;
+const primaryButton = "inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-(--action-primary) px-4 py-3 text-sm leading-6 font-bold text-(--text-on-primary) hover:opacity-90 lg:text-base";
 const secondaryButton = `inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl ${insetBorderClass} bg-(--surface-default) px-4 py-3 text-sm leading-6 font-bold text-(--text-primary) hover:bg-(--surface-subtle) lg:text-base`;
 
 function Section({ id, children }: { id?: string; children: ReactNode }) {
@@ -71,24 +70,24 @@ function Templates() {
   return (
     <section id="templates" className="grid grid-cols-1 lg:grid-cols-[minmax(0,832fr)_minmax(0,456fr)] lg:items-start lg:gap-6 lg:px-16 lg:py-12">
       <div className="px-6 py-8 lg:p-0">
-        <article className={`flex min-w-0 flex-col gap-4 rounded-3xl ${insetBorderClass} bg-(--surface-default) p-6 lg:gap-6 lg:p-8`}>
+        <article className="flex min-w-0 flex-col gap-4 rounded-3xl bg-(--surface-default) p-6 lg:gap-6 lg:p-8">
            <p className={`${eyebrowClass} hidden lg:block`}>READY-TO-USE / CSV + XLSX</p>
           <div className="flex flex-col gap-4 lg:gap-2">
              <h2 className={headingClass}>Start with a sample spreadsheet.</h2>
              <p className={`${bodyClass} hidden max-w-[640px] lg:block`}>The example uses product_name and url columns. Replace the sample rows with your data and keep one header row.</p>
              <p className={`${bodyClass} lg:hidden`}>Use product_name and url headers, then replace the sample rows with your data.</p>
           </div>
-          <div className={`flex flex-col gap-4 rounded-3xl ${insetBorderClass} bg-(--surface-canvas) p-4`}>
+          <div className="flex flex-col gap-4 rounded-3xl bg-(--surface-canvas) p-4">
             <p className="hidden items-center gap-2 text-xs leading-4 font-bold text-(--text-primary) lg:flex"><Sheet aria-hidden="true" className="size-4 text-(--action-primary)" />SAMPLE WORKSHEET / PRODUCTS</p>
             <p className="text-xs leading-4 text-(--action-primary) lg:hidden">FICTIONAL SAMPLE / PRODUCTS</p>
-            <div className={`hidden overflow-hidden rounded-2xl ${insetBorderClass} bg-(--surface-default) lg:block`}>
+            <div className="hidden overflow-hidden rounded-2xl bg-(--surface-default) lg:block">
               <table className="w-full table-fixed text-left text-base leading-6 text-(--text-secondary)">
                 <caption className="sr-only">Fictional sample worksheet for product QR codes</caption>
-                <thead className="bg-(--surface-subtle) text-xs leading-4 text-(--text-primary)"><tr><th scope="col" className={`w-[34%] ${dividerClass} px-4 py-2`}>product_name</th><th scope="col" className={`${dividerClass} px-4 py-2`}>url</th></tr></thead>
-                <tbody><tr><td className={`${dividerClass} px-4 py-2`}>Oak chair</td><td className={`${dividerClass} px-4 py-2 break-all`}>https://example.com/chair</td></tr><tr><td className="px-4 py-2">Desk lamp</td><td className="px-4 py-2 break-all">https://example.com/lamp</td></tr></tbody>
+                <thead className="bg-(--surface-subtle) text-xs leading-4 text-(--text-primary)"><tr><th scope="col" className="w-[34%] px-4 py-2">product_name</th><th scope="col" className="px-4 py-2">url</th></tr></thead>
+                <tbody><tr><td className="px-4 py-2">Oak chair</td><td className="px-4 py-2 break-all">https://example.com/chair</td></tr><tr><td className="px-4 py-2">Desk lamp</td><td className="px-4 py-2 break-all">https://example.com/lamp</td></tr></tbody>
               </table>
             </div>
-            <div className="flex flex-col gap-4 lg:hidden">{["A", "B"].map((letter) => <div key={letter} className={`flex flex-col gap-1 rounded-2xl ${insetBorderClass} bg-(--surface-default) p-4 text-sm leading-6 text-(--text-secondary)`}><p>product_name: Product {letter}</p><p>url: example.com/{letter.toLowerCase()}</p></div>)}</div>
+            <div className="flex flex-col gap-4 lg:hidden">{["A", "B"].map((letter) => <div key={letter} className="flex flex-col gap-1 rounded-2xl bg-(--surface-default) p-4 text-sm leading-6 text-(--text-secondary)"><p>product_name: Product {letter}</p><p>url: example.com/{letter.toLowerCase()}</p></div>)}</div>
           </div>
           <div className="flex flex-col gap-4 lg:flex-row lg:flex-wrap">
             <a href="/samples/products.csv" download className={primaryButton}><FileText aria-hidden="true" className="hidden size-6 lg:block" />Download sample CSV</a>
@@ -98,12 +97,12 @@ function Templates() {
         </article>
       </div>
       <div className="px-6 py-8 lg:p-0">
-        <article className={`flex min-w-0 flex-col gap-4 rounded-3xl ${insetBorderClass} bg-(--surface-primary) p-6 lg:p-8`}>
+        <article className="flex min-w-0 flex-col gap-4 rounded-3xl bg-(--surface-primary) p-6 lg:p-8">
           <p className={`${eyebrowClass} hidden lg:block`}>FROM YOUR EXISTING SHEET</p>
            <h2 className={titleClass}>Using Google Sheets?</h2>
            <p className={`${bodyClass} hidden lg:block`}>Export the tab you need as CSV, then choose that file in the importer above.</p>
            <p className={`${bodyClass} lg:hidden`}>Export the tab you need, then choose the CSV in the importer above.</p>
-          <div className={`flex flex-col gap-1 rounded-2xl ${insetBorderClass} bg-(--surface-default) p-4 lg:gap-3`}>
+          <div className="flex flex-col gap-1 rounded-2xl bg-(--surface-default) p-4 lg:gap-3">
             <p className="text-xs leading-4 text-(--action-primary) lg:font-bold">File → Download</p>
             <p className="text-sm leading-6 text-(--text-primary) lg:text-base lg:font-bold lg:text-(--action-primary)">Comma-separated values (.csv)</p>
             <p className="hidden items-center gap-2 text-xs leading-4 text-(--text-secondary) lg:flex"><FileText aria-hidden="true" className="size-4 text-(--action-primary)" />your-sheet.csv</p>
@@ -174,11 +173,11 @@ function SpreadsheetFaq() {
         <p className={`${eyebrowClass} hidden lg:block`}>GOOD TO KNOW</p>
          <h2 className="text-[22px] leading-7 font-bold text-(--text-primary) lg:text-[32px] lg:leading-10">Questions before you import?</h2>
          <p className={`${bodyClass} hidden lg:block`}>A few practical details before you turn a worksheet into named QR codes.</p>
-        <p className="hidden gap-4 border-t border-(--border-subtle) pt-4 text-base leading-6 text-(--text-secondary) lg:flex"><ShieldCheck aria-hidden="true" className="size-6 shrink-0 text-(--action-primary)" />Your file stays on your device. Processing happens in your browser.</p>
+        <p className="hidden gap-4 pt-4 text-base leading-6 text-(--text-secondary) lg:flex"><ShieldCheck aria-hidden="true" className="size-6 shrink-0 text-(--action-primary)" />Your file stays on your device. Processing happens in your browser.</p>
       </div>
-      <div className={`min-w-0 flex-1 rounded-3xl ${insetBorderClass} bg-(--surface-default) p-4 lg:p-6`}>
+      <div className="min-w-0 flex-1 rounded-3xl bg-(--surface-default) p-4 lg:p-6">
         {answers.map(([question, answer]) => (
-          <details key={question} className={`group ${dividerClass} last:after:hidden`}>
+          <details key={question} className="group">
             <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm leading-6 font-bold text-(--text-primary) lg:min-h-16 lg:text-base [&::-webkit-details-marker]:hidden">{question}<Plus aria-hidden="true" className="size-6 shrink-0 text-(--text-secondary) group-open:rotate-45" /></summary>
             <p className={`${bodyClass} pb-4`}>{answer}</p>
           </details>
@@ -199,7 +198,7 @@ function RelatedContent() {
        <div className="flex items-center justify-between gap-6"><h2 className="text-[22px] leading-7 font-bold text-(--text-primary) lg:text-[32px] lg:leading-10">Continue with your batch</h2><p className="hidden text-xs leading-4 font-bold text-(--text-secondary) lg:block">TOOLS &amp; PRACTICAL GUIDES</p></div>
       <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
         {cards.map(({ title, artwork, desktop, mobile, label, href }, index) => (
-          <article key={title} className={`flex min-w-0 flex-col gap-2 rounded-3xl ${insetBorderClass} bg-(--surface-default) p-4 lg:gap-4 lg:p-6 ${index === 0 ? "lg:bg-(--surface-primary)" : ""}`}>
+          <article key={title} className={`flex min-w-0 flex-col gap-2 rounded-3xl bg-(--surface-default) p-4 lg:gap-4 lg:p-6 ${index === 0 ? "lg:bg-(--surface-primary)" : ""}`}>
             <ArtworkIcon name={artwork} size={64} />
             <h3 className={titleClass}>{title}</h3>
             <p className={`${bodyClass} hidden lg:block`}>{desktop}</p><p className={`${bodyClass} lg:hidden`}>{mobile}</p>

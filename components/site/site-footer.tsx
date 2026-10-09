@@ -21,7 +21,7 @@ export function SiteFooter() {
           <div className="flex flex-col gap-2"><p className="font-bold">Company</p>{companyLinks.map(([label, href]) => <Link key={label} className={linkStyle} href={href}>{label}</Link>)}</div>
         </div>
       </div>
-      <div className="relative pb-8 before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-[var(--border-subtle)]">
+       <div className="pb-8">
         <div className="mx-auto grid w-full max-w-[1440px] grid-cols-2 gap-8 px-8 py-4 text-sm leading-6 text-[var(--text-secondary)]">
           <p>QR Stud · Free tools, less busywork.</p><p>{trademark}</p>
         </div>

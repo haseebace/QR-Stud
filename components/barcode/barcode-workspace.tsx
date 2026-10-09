@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/button";
 
 export function BarcodeWorkspace() {
   const [value, setValue] = useState("");
-  return <section aria-label="Barcode concept workspace" className="rounded-3xl outline outline-1 -outline-offset-1 outline-(--border-subtle) bg-(--surface-default) p-4 lg:p-8">
+  return <section aria-label="Barcode concept workspace" className="rounded-3xl bg-(--surface-default) p-4 lg:p-8">
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
       <div className="flex flex-col gap-4">
         <p className="text-xs font-bold text-(--action-primary)">01 / CHOOSE A FORMAT</p>
@@ -24,7 +24,7 @@ export function BarcodeWorkspace() {
         </label>
       </div>
       <div className="flex min-h-64 flex-col items-center justify-center gap-4 rounded-3xl bg-(--surface-canvas) p-6 text-center">
-        <div className="flex h-32 w-full max-w-[360px] items-center justify-center rounded-2xl outline outline-1 -outline-offset-1 outline-(--border-subtle) bg-(--surface-default) p-4" aria-label="Barcode preview unavailable">
+        <div className="flex h-32 w-full max-w-[360px] items-center justify-center rounded-2xl bg-(--surface-default) p-4" aria-label="Barcode preview unavailable">
           <p className="text-sm leading-6 text-(--text-secondary)">{value ? "Barcode preview is planned." : "Enter a value to preview a barcode."}</p>
         </div>
         <p className="text-sm leading-6 text-(--text-secondary)">{value ? `Value entered: ${value}` : "No barcode value entered yet."}</p>

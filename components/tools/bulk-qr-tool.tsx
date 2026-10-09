@@ -100,17 +100,17 @@ export function BulkQrTool({ inputRows }: { inputRows?: QrRow[] }) {
         {batch.view.phase === "cancelled" && <p role="status" className="text-[var(--text-secondary)]">{batch.view.stage}</p>}
         {batch.view.errors.length > 0 && <div role="alert" className="rounded-2xl bg-[var(--status-error-surface)] p-4 text-[var(--status-error)]"><p className="font-bold">Review your input</p><ul className="mt-2 list-inside list-disc">{batch.view.errors.slice(0, 10).map((e, i) => <li key={i}>{e}</li>)}</ul></div>}
       </div>
-      <aside aria-label="QR preview and downloads" className="flex min-w-0 flex-col gap-4 rounded-[var(--radius-xl)] outline outline-1 -outline-offset-1 outline-[var(--border-subtle)] bg-[var(--surface-canvas)] p-4 lg:w-[416px] lg:shrink-0 lg:p-6">
+      <aside aria-label="QR preview and downloads" className="flex min-w-0 flex-col gap-4 rounded-[var(--radius-xl)] bg-[var(--surface-canvas)] p-4 lg:w-[416px] lg:shrink-0 lg:p-6">
          <h2 className={titleClass}>03 / Preview and download</h2>
         <p className="text-sm leading-6 text-[var(--text-secondary)]">{batch.view.phase === "done" ? `${batch.view.count} generated codes · Check one before printing` : prepared.length ? `${prepared.length} items · Check one before printing` : "No items to preview yet"}</p>
-        <div className="flex h-56 items-center justify-center rounded-[var(--radius-xl)] outline outline-1 -outline-offset-1 outline-[var(--border-subtle)] bg-[var(--surface-default)]">
+        <div className="flex h-56 items-center justify-center rounded-[var(--radius-xl)] bg-[var(--surface-default)]">
           {currentPreview ? <Image src={currentPreview.url} alt={`QR code for ${currentPreview.filename}`} width={160} height={160} unoptimized className="size-40 object-contain" /> : <QrCode className="size-40" aria-hidden="true" />}
         </div>
         <p className="break-all font-bold">{filenames[selected] ?? "No items yet"}{filenames[selected] ? " · selected" : ""}</p>
         <p className="text-sm leading-6 text-[var(--text-secondary)]">{settings.size} × {settings.size} px · PNG · {settings.correction} correction</p>
         <div className="grid grid-cols-2 gap-2 lg:gap-4">
           {filenames.map((filename, index) => ({ filename, index })).filter(p => p.index !== selected).slice(0, 2).map(p => <button key={p.filename} type="button" aria-label={`Preview ${p.filename}`} onClick={() => setSelected(p.index)} className="flex min-w-0 flex-col gap-2 text-left">
-            <span className="flex h-28 w-full items-center justify-center rounded-[var(--radius-md)] outline outline-1 -outline-offset-1 outline-[var(--border-subtle)] bg-[var(--surface-default)]">
+            <span className="flex h-28 w-full items-center justify-center rounded-[var(--radius-md)] bg-[var(--surface-default)]">
               {batch.view.previews[p.index] ? <Image src={batch.view.previews[p.index].url} alt="" width={80} height={80} unoptimized className="size-20 object-contain" /> : <QrCode className="size-20" aria-hidden="true" />}
             </span>
             <span className="break-all text-xs leading-4 text-[var(--text-secondary)]">{p.filename}</span>

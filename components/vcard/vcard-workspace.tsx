@@ -62,7 +62,7 @@ function VCardQrPanel({ content, filename, hasContent }: { content: string; file
     <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(20rem,0.9fr)]">
       <div className="flex min-w-0 flex-col gap-4">
         <pre className="min-h-40 whitespace-pre-wrap break-words rounded-2xl bg-(--surface-canvas) p-4 text-xs leading-5 text-(--text-secondary)">{hasContent ? content : "Enter contact details to preview the vCard data."}</pre>
-        <div className="flex min-h-64 items-center justify-center rounded-2xl bg-(--surface-default) p-6 outline outline-1 -outline-offset-1 outline-(--border-subtle)">
+        <div className="flex min-h-64 items-center justify-center rounded-2xl bg-(--surface-default) p-6">
           {preview ? <Image src={preview.url} alt={`QR code for ${preview.filename}`} width={220} height={220} unoptimized className="size-52 max-w-full object-contain" /> : <QrCode className="size-40 text-(--text-primary)" aria-hidden="true" />}
         </div>
         <div className="flex min-w-0 flex-col gap-3">
@@ -78,7 +78,7 @@ function VCardQrPanel({ content, filename, hasContent }: { content: string; file
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-4 rounded-2xl bg-(--surface-canvas) p-4 outline outline-1 -outline-offset-1 outline-(--border-subtle)">
+      <div className="flex min-w-0 flex-col gap-4 rounded-2xl bg-(--surface-canvas) p-4">
         <div>
           <p className="text-xs font-bold text-(--action-primary)">03 / SET YOUR QR OPTIONS</p>
           <h3 className="mt-2 text-lg font-bold">Tune the output</h3>
@@ -103,7 +103,7 @@ export function VCardWorkspace() {
   const card = useMemo(() => serializeVCard(values), [values]);
   const hasContent = Object.values(values).some(value => value.trim());
   const filename = `${values.firstName || "contact"}-${values.lastName || "qr"}`;
-  return <section aria-label="vCard QR workspace" className="rounded-3xl outline outline-1 -outline-offset-1 outline-(--border-subtle) bg-(--surface-default) p-4 lg:p-8">
+  return <section aria-label="vCard QR workspace" className="rounded-3xl bg-(--surface-default) p-4 lg:p-8">
     <div className="grid gap-8 lg:grid-cols-[minmax(0,0.76fr)_minmax(0,1.24fr)] lg:gap-10">
       <div className="flex flex-col gap-4"><div><p className="text-xs font-bold text-(--action-primary)">01 / MAP YOUR CONTACT</p><h2 className="mt-2 text-[22px] leading-7 font-bold">Contact fields</h2></div><div className="grid gap-4 sm:grid-cols-2">{fields.map(([key, label]) => <label key={key} className="flex flex-col gap-2"><span className="font-bold">{label}</span><input value={values[key]} onChange={event => setValues(previous => ({ ...previous, [key]: event.target.value }))} className="min-h-12 rounded-2xl bg-(--surface-canvas) px-4 py-3 outline outline-1 -outline-offset-1 outline-(--border-subtle) focus-visible:outline-2 focus-visible:outline-(--action-primary)" /></label>)}</div><p className="text-sm leading-6 text-(--text-secondary)">The vCard text is created locally and passed to the existing QR image workflow. No contact data is uploaded or saved automatically.</p></div>
       <div className="min-w-0"><VCardQrPanel content={card} filename={filename} hasContent={hasContent} /></div>

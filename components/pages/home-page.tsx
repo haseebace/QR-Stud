@@ -38,10 +38,6 @@ const readingLinks = [
   },
 ] as const;
 
-const panelBorder =
-  "outline outline-1 -outline-offset-1 outline-[var(--border-subtle)]";
-const bottomBorder =
-  "relative after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-[var(--border-subtle)]";
 const sectionClass = "px-6 py-8 lg:px-16 lg:py-12";
 const titleClass = "text-[32px] leading-10 font-bold";
 const bodyClass = "text-base leading-6 text-[var(--text-secondary)]";
@@ -51,7 +47,7 @@ const focusClass =
 function BatchIllustration() {
   return (
     <figure
-      className={`flex min-w-0 w-full flex-col gap-4 rounded-[var(--radius-xl)] bg-[var(--surface-default)] p-4 lg:p-8 ${panelBorder}`}
+      className="flex min-w-0 w-full flex-col gap-4 rounded-[var(--radius-xl)] bg-[var(--surface-default)] p-4 lg:p-8"
       aria-label="Illustrative example of a list becoming three named PNG files in one ZIP"
     >
       <p className="text-[22px] leading-7 font-bold">
@@ -72,7 +68,7 @@ function BatchIllustration() {
       {exampleProducts.map((product) => (
         <div
           key={product.filename}
-          className={`flex min-h-16 items-center gap-4 py-2 ${bottomBorder}`}
+          className="flex min-h-16 items-center gap-4 py-2"
         >
           <QrCode className="size-12 shrink-0" aria-hidden="true" />
           <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -131,7 +127,7 @@ function WorkflowCard({
 }: WorkflowCardProps) {
   return (
     <article
-      className={`flex flex-col gap-4 rounded-[var(--radius-xl)] bg-[var(--surface-default)] p-6 ${panelBorder} ${className}`}
+      className={`flex flex-col gap-4 rounded-[var(--radius-xl)] bg-[var(--surface-default)] p-6 ${className}`}
     >
       <ArtworkIcon name={artwork} size={80} />
       <h3 className="text-[22px] leading-7 font-bold">{title}</h3>
@@ -169,7 +165,7 @@ function ToolsHub() {
           className="bg-[var(--surface-primary)] lg:hidden"
         />
         <article
-          className={`hidden min-w-0 flex-col gap-6 self-start rounded-[var(--radius-xl)] bg-[var(--surface-primary)] p-8 lg:flex ${panelBorder}`}
+          className="hidden min-w-0 flex-col gap-6 self-start rounded-[var(--radius-xl)] bg-[var(--surface-primary)] p-8 lg:flex"
         >
           <ArtworkIcon name="batch" size={96} />
           <div className="flex flex-col gap-2 rounded-[var(--radius-xl)] bg-[var(--surface-default)] p-4">
@@ -267,7 +263,7 @@ function PracticalReading() {
           <Link
             key={guide.title}
             href={guide.href}
-            className={`flex items-center gap-4 py-3 lg:py-4 ${bottomBorder} ${focusClass}`}
+            className={`flex items-center gap-4 py-3 lg:py-4 ${focusClass}`}
           >
             <ArtworkIcon name={guide.artwork} size={64} />
             <div className="flex min-w-0 flex-1 flex-col gap-2">
