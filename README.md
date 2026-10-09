@@ -1,5 +1,7 @@
 # QR Stud
 
+![QR Stud Preview](public/Designing_social_preview_image_2K_20261009210451.jpg)
+
 QR Stud is an English-first, SEO-focused tools site for generating QR codes in bulk. The primary workflow accepts one value per pasted line, a CSV file, or an XLSX file, lets the user map content and optional filename columns, previews a small set of codes, and produces named PNG files individually or in one ZIP. It also includes explanatory guides and a limited single-contact vCard workflow.
 
 ## Privacy and processing
