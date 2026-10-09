@@ -58,7 +58,7 @@ describe("BulkQrTool interaction", () => {
     expect(screen.getByRole("button", { name: "Download this PNG" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Download 0 codes · ZIP" })).toBeDisabled();
     expect(run).not.toHaveBeenCalled();
-    await user.click(screen.getByRole("button", { name: "Try an example" }));
+    await user.click(screen.getByRole("button", { name: "Try an example list" }));
     expect(screen.getByRole("button", { name: "Generate 3 QR codes" })).toBeEnabled();
     expect(input).toHaveValue("https://example.com/product-a\nhttps://example.com/product-b\nhttps://example.com/product-c");
   });
@@ -86,7 +86,7 @@ describe("BulkQrTool interaction", () => {
     const downloaded: { href: string; name: string }[] = [];
     vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(function (this: HTMLAnchorElement) { downloaded.push({ href: this.href, name: this.download }); });
     render(<BulkQrTool />);
-    await user.click(screen.getByRole("button", { name: "Try an example" }));
+    await user.click(screen.getByRole("button", { name: "Try an example list" }));
     await user.click(screen.getByRole("button", { name: "Generate 3 QR codes" }));
     expect(screen.getByRole("button", { name: "Download this PNG" })).toBeDisabled();
     act(() => run.mock.calls[0][3](65, "Creating ZIP"));
@@ -110,7 +110,7 @@ describe("BulkQrTool interaction", () => {
     run.mockReturnValue(pending.promise);
     const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
     render(<BulkQrTool />);
-    await user.click(screen.getByRole("button", { name: "Try an example" }));
+    await user.click(screen.getByRole("button", { name: "Try an example list" }));
     await user.click(screen.getByRole("button", { name: "Download 3 codes · ZIP" }));
     expect(click).not.toHaveBeenCalled();
     await act(async () => pending.resolve(result()));
@@ -122,7 +122,7 @@ describe("BulkQrTool interaction", () => {
     const user = userEvent.setup();
     run.mockResolvedValue(result());
     render(<BulkQrTool />);
-    await user.click(screen.getByRole("button", { name: "Try an example" }));
+    await user.click(screen.getByRole("button", { name: "Try an example list" }));
     await user.click(screen.getByRole("button", { name: "Generate 3 QR codes" }));
     await screen.findByRole("img", { name: "QR code for product-a.png" });
     const updates = { Size: "256", Margin: "2", "Error correction": "H", Foreground: "#112233", Background: "#eeeeee" };
@@ -131,7 +131,7 @@ describe("BulkQrTool interaction", () => {
     if (label === "Foreground" || label === "Background") fireEvent.change(field, { target: { value } });
     else await user.selectOptions(field, value);
     expect(screen.queryByRole("img", { name: "QR code for product-a.png" })).not.toBeInTheDocument();
-    expect(screen.getByText("Illustrative preview · Scan tests pending")).toBeInTheDocument();
+    expect(screen.getByText("Preview area · Generate a batch to inspect real codes")).toBeInTheDocument();
     expect(revokeUrl.mock.calls.flat()).toEqual(["blob:qr-1", "blob:qr-2", "blob:qr-3"]);
     await user.click(screen.getByRole("button", { name: "Generate 3 QR codes" }));
     expect(field).toHaveValue(value);
@@ -164,7 +164,7 @@ describe("BulkQrTool interaction", () => {
     const user = userEvent.setup();
     run.mockResolvedValueOnce({ ...result(["product-a.png"]), errors: [{ row: 2, message: "Content too long for a QR code" }] }).mockRejectedValueOnce(new Error("Worker unavailable"));
     render(<BulkQrTool />);
-    await user.click(screen.getByRole("button", { name: "Try an example" }));
+    await user.click(screen.getByRole("button", { name: "Try an example list" }));
     await user.click(screen.getByRole("button", { name: "Generate 3 QR codes" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Row 2: Content too long for a QR code");
     expect(screen.getByRole("img", { name: "QR code for product-a.png" })).toBeInTheDocument();
@@ -178,7 +178,7 @@ describe("BulkQrTool interaction", () => {
     const pending = deferred<BatchResult>();
     run.mockReturnValue(pending.promise);
     render(<BulkQrTool />);
-    await user.click(screen.getByRole("button", { name: "Try an example" }));
+    await user.click(screen.getByRole("button", { name: "Try an example list" }));
     await user.click(screen.getByRole("button", { name: "Generate 3 QR codes" }));
     fireEvent.change(screen.getByRole("textbox"), { target: { value: "replacement payload" } });
     expect(run.mock.calls[0][2].aborted).toBe(true);
@@ -194,7 +194,7 @@ describe("BulkQrTool interaction", () => {
     run.mockRejectedValue(new Error("Unable to create PNGs"));
     const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
     render(<BulkQrTool />);
-    await user.click(screen.getByRole("button", { name: "Try an example" }));
+    await user.click(screen.getByRole("button", { name: "Try an example list" }));
     await user.click(screen.getByRole("button", { name: "Download this PNG" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Unable to create PNGs");
     expect(click).not.toHaveBeenCalled();
@@ -229,7 +229,7 @@ describe("BulkQrTool interaction", () => {
     run.mockResolvedValue(result());
     const { unmount } = render(<BulkQrTool inputRows={[{ row: 1, name: "custom", content: "payload" }]} />);
     expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Try an example" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Try an example list" })).toBeDisabled();
     await user.click(screen.getByRole("button", { name: "Generate 1 QR codes" }));
     await screen.findByRole("img", { name: "QR code for product-a.png" });
     unmount();

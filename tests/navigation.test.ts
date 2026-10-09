@@ -74,7 +74,7 @@ describe("guide navigation", () => {
   it("opens actual guides and privacy from the home page", () => {
     linksFor(HomePage);
     expectLink("Explore the guides", "/guides");
-    expectLink("How privacy works", "/privacy");
+    expectLink("See how privacy works", "/privacy");
     // Reading links include explanatory text as well as their headings.
     for (const [heading, href] of [
       ["How to make QR codes in bulk", "/guides/how-to-make-qr-codes-in-bulk"],

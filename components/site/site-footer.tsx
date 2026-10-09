@@ -27,7 +27,7 @@ export function SiteFooter() {
         </div>
       </div>
     </div>
-    <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-4 p-6 lg:hidden">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-4 p-6 text-center lg:hidden">
       <p className="text-[22px] leading-7 font-bold [body:has([data-page=home])_&]:text-center">QR Stud</p>
       <Link className={mobileLinkStyle} href="/bulk-qr-code-generator">Bulk QR generator</Link>
       <Link className={mobileLinkStyle} href="/bulk-qr-code-generator-from-excel">Excel &amp; CSV</Link>

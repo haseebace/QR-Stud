@@ -3,7 +3,7 @@
 **Audit date:** 9 October 2026  
 **Scope:** Current working tree at `/Users/haseebace/Desktop/Projects/qrcoder`; local production build; local browser smoke test; public-domain HTTP checks.  
 **Reference:** `prd.md`, §10 (implementation verification checklists).  
-**Review mode:** Read-only code review plus runtime verification. Existing uncommitted work was preserved.
+**Review mode:** Code review plus runtime verification. The failing-test repair updated stale test expectations without changing product behavior.
 
 **Additional setup note:** `AGENTS.md` requires `guide.md` for design work, but that file is not present in the workspace, so its design guidance could not be verified.
 
@@ -11,7 +11,7 @@
 
 **Launch recommendation: NO-GO.**
 
-The local Next.js production build is static and the core QR generation path works in a Chromium production-browser smoke test. However, the full test suite currently fails, the public domain returns Vercel `DEPLOYMENT_NOT_FOUND`, the launch soft batch cap is still pending, required SEO/setup artifacts are missing, and several human-only checks have not been completed.
+The local Next.js production build is static, the core QR generation path works in a Chromium production-browser smoke test, and the full automated test suite now passes. The public deployment now serves successfully on the apex, with `www` permanently redirecting to it; the launch soft batch cap is still pending, remaining SEO/setup artifacts are missing, and several human-only checks have not been completed.
 
 ## Checks actually run
 
@@ -21,18 +21,16 @@ The local Next.js production build is static and the core QR generation path wor
 | `npm run typecheck` | PASS | Exit code 0 |
 | `npm run build` | PASS | Next.js 16.4.0 build; public routes marked `○` static |
 | `npm run test:production` | PASS | Fresh build plus 19 production HTTP/static checks passed |
-| `npm test` | FAIL | 156 passed, 16 failed, 3 failing suites; current selectors disagree with the UI and one navigation assertion fails |
+| `npm test` | PASS | 194 passed across 15 suites, including 22 site-URL environment regression tests |
 | `git diff --check` | PASS | Exit code 0 |
 | Local browser smoke test | PARTIAL | Chromium production server at `http://localhost:3010`; real worker generated 3 PNG previews from URL, leading-zero, comma and emoji inputs; no console errors and no user-data network request observed |
-| Public domain | FAIL | `https://qrstud.com/` and `/robots.txt` return 404 `DEPLOYMENT_NOT_FOUND`; `https://www.qrstud.com/` also returns 404 |
+| Public domain | PASS | `https://qrstud.com/` returns 200 and the live app renders; `https://www.qrstud.com/` returns a permanent 308 to the apex; HTTP redirects to HTTPS; live `/robots.txt` and `/sitemap.xml` both return 200. |
 
 ## Highest-priority blockers
 
-1. **Production is not serving the application.** Deploy/connect the Vercel project, verify the production deployment, add both domains, and confirm the permanent `www` → apex redirect.
-2. **`npm test` is red.** Update the stale exact selector expectations or the UI labels, fix the failing home navigation assertion, then rerun the complete suite.
-3. **The product has no tested launch batch cap.** Measure realistic batches in supported browsers/devices, choose a soft cap, enforce/show it, and update the copy that currently says testing is pending.
-4. **SEO/setup requirements are incomplete.** Add `.env.example`, make `NEXT_PUBLIC_SITE_URL` the source of truth, add a manifest/theme color/custom 404, document the stack and SEO configuration, and add the required structured data/OG assets.
-5. **Required external evidence is missing.** Complete SERP/backlink research, real-device accessibility/performance checks, QR scan matrix testing, Search Console/Bing verification, Rich Results validation, and Cloudflare/Vercel checks.
+1. **The product has no tested launch batch cap.** Measure realistic batches in supported browsers/devices, choose a soft cap, enforce/show it, and update the copy that currently says testing is pending.
+2. **Remaining SEO/setup requirements are incomplete.** Add a manifest/theme color/custom 404, document the stack and SEO configuration, and add the required structured data/OG assets.
+3. **Required external evidence is missing.** Complete SERP/backlink research, real-device accessibility/performance checks, QR scan matrix testing, Search Console/Bing verification, Rich Results validation, and final Cloudflare/Vercel dashboard checks.
 
 ## Status legend
 
@@ -52,8 +50,8 @@ The local Next.js production build is static and the core QR generation path wor
 | SET-02 | PARTIAL | `components/tools` and `components/content` exist, but `components/seo` and `content/guides` do not; `README.md` does not document the deviation. |
 | SET-03 | PASS | Build, typecheck and lint passed. |
 | SET-04 | PASS | Build output marks public content routes static; `tests/production/site.test.ts` also verifies the prerender manifest. |
-| SET-05 | FAIL | No `.env.example` exists. No secret was found during this audit, but the required environment contract is missing. |
-| SET-06 | FAIL | `lib/seo.ts:3` hard-codes `https://qrstud.com`; `process.env.NEXT_PUBLIC_SITE_URL` is not used by metadata, sitemap, robots or JSON-LD. |
+| SET-05 | PASS | `.env.example` documents `NEXT_PUBLIC_SITE_URL`; `.gitignore` keeps private `.env*` files ignored while allowing the example. |
+| SET-06 | PASS | `lib/seo.ts` resolves and validates `process.env.NEXT_PUBLIC_SITE_URL` with the production fallback; metadata, sitemap, robots and JSON-LD consume the shared `SITE_URL`. Regression coverage: `tests/site-url.test.ts`. |
 | SET-07 | FAIL | `README.md` does not list QR/ZIP/CSV/XLSX libraries, licences or bundle sizes. |
 | SET-08 | FAIL | `README.md` is still the create-next-app template and does not explain run/build/deploy/SEO configuration. |
 | SET-09 | FAIL | `app/favicon.ico`, `app/icon.png` and `app/apple-icon.png` exist, but no manifest or theme color was found. |
@@ -95,7 +93,7 @@ The local Next.js production build is static and the core QR generation path wor
 | IA-09 | PASS | Tool pages include related tools/guides or related workflow cards. |
 | IA-10 | PASS | Local production crawl found no broken internal page or fragment destinations; footer links expose the live routes. |
 | IA-11 | FAIL | Routes marked later/concept are still indexable and included in the sitemap. |
-| IA-12 | FAIL | Public apex serves a Vercel deployment-not-found response and `www` does not redirect to the apex. |
+| IA-12 | PASS | `https://qrstud.com/` serves the public app and `https://www.qrstud.com/` permanently redirects to the non-`www` apex. |
 
 ### §10.5 Product requirements
 
@@ -140,8 +138,8 @@ The local Next.js production build is static and the core QR generation path wor
 | SEO-06 | FAIL | No flow GIF/video or annotated screenshots were found. |
 | SEO-07–SEO-08 | PASS | About, Privacy and Contact routes exist with update dates; content is split into short sections. Contact still lacks a real support channel (see TRU-02). |
 | SEO-09 | NEEDS HUMAN | Search Console/Bing ownership and sitemap submission require external accounts. |
-| SEO-10 | PARTIAL | Local production output is crawlable and robots allows all; public-domain verification is blocked by deployment-not-found. |
-| SEO-11 | FAIL | Local HTTP/trailing-slash behavior is permanent, but public `www` does not redirect and the public deployment is missing. |
+| SEO-10 | PASS | Local production output is crawlable; live `curl -L` checks retrieve public HTML, permissive robots and the sitemap without `noindex`. |
+| SEO-11 | PASS | Live apex HTTPS serves 200, `www` permanently redirects to the apex, and the bulk tool emits an apex canonical URL. |
 | SEO-12–SEO-14 | NEEDS HUMAN | Core Web Vitals, Rich Results validation and a production crawl require live/external checks. Local JSON parsing and link checks pass. |
 | SEO-15 | FAIL | No competitor-link/outreach tracking sheet exists. |
 | SEO-16 | N/A | The generator core is not currently open-sourced. |
@@ -156,7 +154,7 @@ The local Next.js production build is static and the core QR generation path wor
 
 | ID(s) | Status | Evidence / fix |
 |---|---|---|
-| NJ-01 | PARTIAL | `app/layout.tsx` uses `next/font`, swap and `lang="en"`, but `metadataBase` comes from hard-coded `SITE_URL`, not the required env source. |
+| NJ-01 | PASS | `app/layout.tsx` uses `next/font`, swap, `lang="en"` and `metadataBase` from the environment-backed shared `SITE_URL`. |
 | NJ-02 | PARTIAL | Per-page title/description/canonical/OG metadata exists; Twitter fields and OG images are missing. |
 | NJ-03 | FAIL | `app/bulk-qr-code-generator/page.tsx` and spreadsheet page import client tools directly; no `next/dynamic` reserved-height placeholder is used. |
 | NJ-04 | PASS | QR, ZIP, CSV and XLSX libraries are dynamically imported on use. |
@@ -211,7 +209,7 @@ The local Next.js production build is static and the core QR generation path wor
 
 | ID(s) | Status | Evidence / fix |
 |---|---|---|
-| T-01–T-02 | PASS locally / FAIL publicly | Local production tests return 200 with self-referencing absolute canonicals; public domain returns deployment-not-found. |
+| T-01–T-02 | PARTIAL | Local production tests pass; live homepage and bulk-tool checks return 200 on the apex, `www` redirects to the apex, and the bulk tool emits an apex canonical. A complete live crawl of every route is still not evidenced. |
 | T-03–T-04 | PARTIAL | Titles/descriptions are unique and present, but character-length requirements and the complete keyword audit are not recorded for every page. |
 | T-05 | PASS | `tests/production/site.test.ts` verifies exactly one H1 per public route. |
 | T-06–T-07 | PARTIAL | Main tool/page keywords are present, but supporting-keyword coverage was not verified page-by-page. |
@@ -220,7 +218,7 @@ The local Next.js production build is static and the core QR generation path wor
 | T-12 | PARTIAL | Authoritative DENSO links exist on guides; not every page has an external source where one might help. |
 | T-13 | PARTIAL | Local artwork delivery is tested; OG image and complete page-by-page image audit remain incomplete. |
 | T-14–T-15 | FAIL | JSON-LD parses locally, but tool schemas, Twitter tags and 1200×630 OG images are missing. |
-| T-16 | PARTIAL | Local sitemap/robots/noindex checks pass; public deployment cannot be checked. |
+| T-16 | PARTIAL | Local and public sitemap/robots checks pass; complete per-page public noindex/canonical verification is still not evidenced. |
 | T-17 | PASS | Visible FAQ content exists where specified. |
 | T-18 | PARTIAL | Samples and practical guidance exist; original scan/benchmark information gain is pending. |
 | T-19–T-21 | NEEDS HUMAN | 360px layout, Lighthouse, INP, accessibility score and real keyboard/screen-reader checks remain. |
@@ -232,14 +230,15 @@ The local Next.js production build is static and the core QR generation path wor
 | ID(s) | Status | Evidence / fix |
 |---|---|---|
 | DEP-01–DEP-03 | NEEDS HUMAN | Require Vercel project/Git/environment/domain access. |
-| DEP-04–DEP-05 | FAIL | `https://qrstud.com/` and `https://www.qrstud.com/` return Vercel `DEPLOYMENT_NOT_FOUND`; `www` does not redirect. |
+| DEP-04–DEP-05 | PARTIAL | Both hosts are live over HTTPS and the apex is primary at runtime; dashboard “Valid Configuration” still needs human confirmation. |
 | DEP-06 | PARTIAL | DNS resolves to Vercel addresses (`64.29.17.65`, `216.198.79.65`), but exact project-target verification is pending. |
 | DEP-07 | PARTIAL | DNS lookup does not show Cloudflare proxy addresses; Cloudflare grey-cloud state still needs account verification. |
 | DEP-08–DEP-11 | NEEDS HUMAN | Require Cloudflare DNS/CAA/email record inspection. |
 | DEP-12 | PASS | `dig +short qrstud.com` returns Vercel addresses rather than Cloudflare proxy addresses. |
 | DEP-13–DEP-15 | N/A | DNS is not verified as proxied; do not enable proxy features for launch. |
-| DEP-16 | FAIL | `http://qrstud.com/` redirects to HTTPS with 308, but `https://www.qrstud.com/` does not redirect to the apex. |
-| DEP-17–DEP-18 | PARTIAL | HTTPS responds and the Vercel hostname has a certificate, but the intended application is not deployed and preview-indexing behavior is unverified. |
+| DEP-16 | PASS | `http://qrstud.com/` redirects to HTTPS, `https://qrstud.com/` returns 200, and `https://www.qrstud.com/` permanently redirects to the apex. |
+| DEP-17 | PASS | Both apex and `www` serve HTTPS successfully in live `curl -I` checks. |
+| DEP-18 | PARTIAL | The public custom-domain app is live; preview-indexing behavior remains unverified. |
 | DEP-19–DEP-20 | NEEDS HUMAN | Search Console DNS verification and sitemap submission require external accounts. |
 
 ### §10.11–§10.12 Roadmap gates and risk mitigations
@@ -247,8 +246,8 @@ The local Next.js production build is static and the core QR generation path wor
 | ID(s) | Status | Evidence / fix |
 |---|---|---|
 | PH0-01 | FAIL | RES-01–RES-10 are not complete. |
-| PH0-02 | PARTIAL | Domain DNS resolves toward Vercel, but the production deployment is unavailable and Cloudflare state is unverified. |
-| PH1-01–PH1-02 | FAIL | Full tests are red; launch/domain/SEO/product blockers remain. |
+| PH0-02 | PARTIAL | Domain is active and serving on the apex with the required `www` redirect; Cloudflare state and final account configuration remain unverified. |
+| PH1-01–PH1-02 | FAIL | The automated suite now passes, but launch/domain/SEO/product blockers remain. |
 | PH1-03–PH1-04 | NEEDS HUMAN | Search Console/Bing submission and baseline field CWV require deployment/accounts. |
 | PH2-01–PH2-02 | PASS locally | Excel/CSV page, samples, FAQ and three guide routes exist and link locally. |
 | PH2-03 | FAIL | No outreach log exists. |
@@ -270,9 +269,9 @@ The checklist is reported with identical-evidence IDs grouped into rows above. A
 
 | Status | Count | Meaning |
 |---|---:|---|
-| PASS | 31 | Verified locally or in source/runtime checks. |
+| PASS | 38 | Verified locally or in source/runtime checks. |
 | PARTIAL | 36 | Some implementation/evidence exists, but the full acceptance condition is incomplete. |
-| FAIL | 31 | A required condition is absent, contradicted, or blocked by the current deployment. |
+| FAIL | 25 | A required condition is absent, contradicted, or blocked by the current deployment. |
 | NEEDS HUMAN | 21 | Requires external tools, credentials, real devices or production access. |
 | N/A | 4 | Intentionally outside the current phase. |
 
@@ -280,10 +279,8 @@ These counts are **evidence-group counts**, not a claim that every individual ch
 
 ### Exact next fixes
 
-1. Fix the failing selectors/navigation tests and rerun `npm test`.
-2. Configure `NEXT_PUBLIC_SITE_URL` through `.env.example` and `lib/seo.ts`; update metadata, sitemap, robots and JSON-LD to use it.
-3. Add a custom 404, web manifest, theme color, OG images, tool `WebApplication`/`BreadcrumbList` schema and the `next/dynamic` tool placeholder.
-4. Decide whether barcode/vCard/comparison routes are launch content. If not fully implemented, remove them from navigation/sitemap or set them to `noindex`.
-5. Measure batch performance and scan correctness across browsers; set and display a tested soft cap.
-6. Configure and verify Vercel production plus Cloudflare DNS, including the `www` permanent redirect.
-7. Complete the human/external checklist: real support identity/contact, SEO research docs, Search Console/Bing, Rich Results, Lighthouse/CWV, accessibility, multi-browser/device checks and outreach/AI-visibility logs.
+1. Add a custom 404, web manifest, theme color, OG images, tool `WebApplication`/`BreadcrumbList` schema and the `next/dynamic` tool placeholder.
+2. Decide whether barcode/vCard/comparison routes are launch content. If not fully implemented, remove them from navigation/sitemap or set them to `noindex`.
+3. Measure batch performance and scan correctness across browsers; set and display a tested soft cap.
+4. Confirm the Vercel dashboard shows both custom domains as valid and verify the Cloudflare/DNS account configuration.
+5. Complete the human/external checklist: real support identity/contact, SEO research docs, Search Console/Bing, Rich Results, Lighthouse/CWV, accessibility, multi-browser/device checks and outreach/AI-visibility logs.

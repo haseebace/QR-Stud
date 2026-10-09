@@ -1,6 +1,40 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://qrstud.com";
+function resolveSiteUrl(value: string | undefined): string {
+  const configuredUrl = value ?? "https://qrstud.com";
+  const errorMessage =
+    "Invalid NEXT_PUBLIC_SITE_URL: use an absolute HTTP(S) origin without credentials, a path, query, or fragment (an optional trailing root slash is allowed). Unset it to use the production default; an empty value is invalid.";
+
+  // Check the original syntax before URL parsing can normalize invalid input.
+  if (!/^https?:\/\/[^/?#\\@\s]+\/?$/i.test(configuredUrl)) {
+    throw new Error(errorMessage);
+  }
+
+  let url: URL;
+  try {
+    url = new URL(configuredUrl);
+  } catch {
+    // Do not include the configured value or the parser error in diagnostics.
+    throw new Error(errorMessage);
+  }
+
+  if (
+    (url.protocol !== "http:" && url.protocol !== "https:") ||
+    !url.hostname ||
+    url.username ||
+    url.password ||
+    url.pathname !== "/" ||
+    url.search ||
+    url.hash
+  ) {
+    throw new Error(errorMessage);
+  }
+
+  return url.origin;
+}
+
+// Keep direct access so Next.js can inline this public setting at build time.
+export const SITE_URL = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 // Content dates are editorial values, not build or crawl timestamps. Update a
 // route's date when its published content changes; this snapshot was edited on

@@ -39,14 +39,14 @@ describe("FileImport interactions", () => {
     const user = userEvent.setup();
     const onContinue = vi.fn();
     render(<FileImport onContinue={onContinue} />);
-    expect(screen.getByText("No file loaded yet · 0 data rows")).toBeInTheDocument();
-    expect(screen.getByText("No worksheet loaded yet. Choose a file or try the sample workbook to map your QR content.")).toBeInTheDocument();
+    expect(screen.getByText("Choose a file to see its rows")).toBeInTheDocument();
+    expect(screen.getByText("Choose a file or use the sample spreadsheet to map your QR content and file names.")).toBeInTheDocument();
     expect(screen.getByLabelText("Worksheet")).toBeDisabled();
     expect(screen.getByLabelText("QR content column")).toBeDisabled();
     expect(screen.getByLabelText("File name (optional)")).toBeDisabled();
     expect(screen.getByRole("button", { name: "Continue to QR options" })).toBeDisabled();
-    await user.click(screen.getByRole("button", { name: "Try sample workbook" }));
-    expect(screen.getByText("Illustrative sample / products.xlsx · 3 data rows")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Use a sample spreadsheet" }));
+    expect(screen.getByText("Sample / products.xlsx · 3 data rows")).toBeInTheDocument();
     expect(screen.getByLabelText("QR content column")).toHaveValue("1");
     await user.click(screen.getByRole("button", { name: "Continue to QR options" }));
     expect(onContinue).toHaveBeenCalledWith([
@@ -70,7 +70,7 @@ describe("FileImport interactions", () => {
     expect(readFile).toHaveBeenCalledWith(file);
     expect(onReset).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("heading", { name: "Reading your file…" })).toBeInTheDocument();
-    for (const name of ["Choose file", "Try sample workbook", "Continue to QR options", "Replace file"]) expect(screen.getByRole("button", { name })).toBeDisabled();
+    for (const name of ["Choose file", "Use a sample spreadsheet", "Continue to QR options", "Replace file"]) expect(screen.getByRole("button", { name })).toBeDisabled();
     await act(async () => pending.resolve(sheets));
     expect(screen.getByText("Loaded / inventory.xlsx · 2 data rows")).toBeInTheDocument();
     expect(input).toHaveValue("");
@@ -118,8 +118,8 @@ describe("FileImport interactions", () => {
     fireEvent.drop(dropZone(), { dataTransfer: { files: [file] } });
     await screen.findByText("Loaded / dropped.csv · 2 data rows");
     expect(readFile).toHaveBeenCalledWith(file);
-    await user.click(screen.getByRole("button", { name: "Try sample workbook" }));
-    expect(screen.getByText("Illustrative sample / products.xlsx · 3 data rows")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Use a sample spreadsheet" }));
+    expect(screen.getByText("Sample / products.xlsx · 3 data rows")).toBeInTheDocument();
     expect(screen.getByLabelText("QR content column")).toHaveValue("1");
     expect(screen.getByLabelText("File name (optional)")).toHaveValue("0");
     expect(onReset).toHaveBeenCalledTimes(2);
