@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, toolStructuredData } from "@/lib/seo";
 import Link from "next/link";
 import { SpreadsheetContent } from "@/components/content/spreadsheet-content";
 import { SpreadsheetQrTool } from "@/components/tools/spreadsheet-qr-tool";
+import { StructuredData } from "@/components/site/structured-data";
 
 export const metadata: Metadata = pageMetadata(
   "/bulk-qr-code-generator-from-excel",
@@ -13,6 +14,25 @@ export const metadata: Metadata = pageMetadata(
 export default function SpreadsheetQrPage() {
   return (
     <main id="main-content">
+      <StructuredData
+        data={toolStructuredData({
+          path: "/bulk-qr-code-generator-from-excel",
+          name: "Bulk QR Code Generator from Excel and CSV",
+          description:
+            "Turn Excel XLSX or CSV rows into QR codes in one batch in your browser.",
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            {
+              name: "Bulk QR code generator",
+              path: "/bulk-qr-code-generator",
+            },
+            {
+              name: "From Excel and CSV",
+              path: "/bulk-qr-code-generator-from-excel",
+            },
+          ],
+        })}
+      />
       <header className="flex flex-col gap-4 px-6 py-4 lg:px-16 lg:py-8">
         <nav aria-label="Breadcrumb" className="text-base leading-6 text-(--text-secondary)">
           <ol className="min-h-12 lg:flex lg:flex-wrap lg:items-center lg:gap-x-2">

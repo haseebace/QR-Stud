@@ -57,13 +57,93 @@ export const PUBLIC_ROUTES = [
 
 export type PublicPath = (typeof PUBLIC_ROUTES)[number]["path"];
 
-export function pageMetadata(path: PublicPath, title: string, description: string): Metadata {
+export interface SocialImageMetadata {
+  path: string;
+  twitterPath?: string;
+  alt: string;
+}
+
+export function pageMetadata(
+  path: PublicPath,
+  title: string,
+  description: string,
+  socialImage?: SocialImageMetadata,
+): Metadata {
   const url = `${SITE_URL}${path}`;
+  const image = socialImage
+    ? {
+        url: `${SITE_URL}${socialImage.path}`,
+        width: 1200,
+        height: 630,
+        alt: socialImage.alt,
+      }
+    : undefined;
+  const twitterImage = image && socialImage
+    ? { ...image, url: `${SITE_URL}${socialImage.twitterPath ?? socialImage.path}` }
+    : undefined;
 
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: url },
-    openGraph: { type: "website", url, title, description, siteName: "QR Stud" },
+    openGraph: {
+      type: "website",
+      url,
+      title,
+      description,
+      siteName: "QR Stud",
+      ...(image ? { images: [image] } : {}),
+    },
+    ...(twitterImage
+      ? {
+          twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            images: [twitterImage],
+          },
+        }
+      : {}),
+  };
+}
+
+export function toolStructuredData({
+  path,
+  name,
+  description,
+  breadcrumbs,
+}: {
+  path: string;
+  name: string;
+  description: string;
+  breadcrumbs: { name: string; path: string }[];
+}): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        name,
+        description,
+        url: `${SITE_URL}${path}`,
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Any (web browser)",
+        browserRequirements: "Requires JavaScript",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((breadcrumb, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: breadcrumb.name,
+          item: `${SITE_URL}${breadcrumb.path}`,
+        })),
+      },
+    ],
   };
 }

@@ -6,6 +6,11 @@ export const metadata: Metadata = pageMetadata(
   "/",
   "QR Stud – Free Online Tools, No Signup",
   "Create QR codes in bulk from a list, CSV, or Excel file. Preview your batch, download a named ZIP, and keep your data in your browser.",
+  {
+    path: "/opengraph-image",
+    twitterPath: "/twitter-image",
+    alt: "QR Stud free online QR tools for lists, CSV files, and Excel workbooks",
+  },
 );
 
 export default function Page() {

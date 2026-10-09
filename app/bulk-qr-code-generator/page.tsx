@@ -1,18 +1,39 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, toolStructuredData } from "@/lib/seo";
 import Link from "next/link";
 import { BulkQrContent } from "@/components/content/bulk-qr-content";
 import { BulkQrTool } from "@/components/tools/bulk-qr-tool";
+import { StructuredData } from "@/components/site/structured-data";
 
 export const metadata: Metadata = pageMetadata(
   "/bulk-qr-code-generator",
   "Free Bulk QR Code Generator | No Signup",
   "Generate QR codes in bulk from a list, CSV, or Excel file. Preview your batch, set shared options, and download named PNGs in one ZIP.",
+  {
+    path: "/bulk-qr-code-generator/opengraph-image",
+    twitterPath: "/bulk-qr-code-generator/twitter-image",
+    alt: "Free bulk QR code generator with private, browser-based ZIP downloads",
+  },
 );
 
 export default function BulkQrPage() {
   return (
     <main id="main-content">
+      <StructuredData
+        data={toolStructuredData({
+          path: "/bulk-qr-code-generator",
+          name: "Free Bulk QR Code Generator",
+          description:
+            "Generate QR codes in bulk from a list, CSV, or Excel file in your browser.",
+          breadcrumbs: [
+            { name: "Home", path: "/" },
+            {
+              name: "Bulk QR code generator",
+              path: "/bulk-qr-code-generator",
+            },
+          ],
+        })}
+      />
       <header className="flex flex-col gap-4 px-6 py-4 lg:px-16 lg:py-8">
         <nav aria-label="Breadcrumb" className="text-base leading-6 text-(--text-secondary)">
           <ol className="flex min-h-12 flex-wrap items-center gap-x-2">
