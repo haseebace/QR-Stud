@@ -59,3 +59,5 @@ next-env.d.ts
 /icons/QR_scan_icon_generating_2K_20261008155713.jpg
 /icons/QR_Scanner_icon_rendering_2K_20261008155738.jpg
 /icons/ZIP_export_icon_design_2K_20261008155812.jpg
+.env.local
+.posthog-wizard-cache/

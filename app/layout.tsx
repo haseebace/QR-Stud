@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/react";
 import { MotionConfig } from "framer-motion";
 import { SITE_URL } from "@/lib/seo";
 import { Plus_Jakarta_Sans } from "next/font/google";
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
           <SiteFooter />
         </MotionConfig>
+        <Analytics />
       </body>
     </html>
   );
