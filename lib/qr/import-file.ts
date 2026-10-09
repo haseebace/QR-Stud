@@ -23,7 +23,12 @@ export async function importFile(file: File): Promise<InputSheet[]> {
   if (/\.csv$/i.test(file.name)) {
     const { default: Papa } = await import("papaparse");
     const result = Papa.parse<string[]>(await file.text(), { skipEmptyLines: "greedy", dynamicTyping: false });
-    if (result.errors.length) throw new Error("The CSV contains malformed rows. Check quotes and delimiters, then try again.");
+    // A one-column CSV has no delimiter to detect; that advisory is not a
+    // parsing failure. Continue rejecting broken quotes and other errors.
+    const singleColumn = result.data.every(row => row.length === 1);
+    if (result.errors.some(error => error.code !== "UndetectableDelimiter" || !singleColumn)) {
+      throw new Error("The CSV contains malformed rows. Check quotes and delimiters, then try again.");
+    }
     return [sheetFromCells("CSV", result.data)];
   }
   if (/\.xlsx$/i.test(file.name)) {

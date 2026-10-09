@@ -8,7 +8,7 @@ import { ArtworkIcon } from "@/components/ui/artwork-icon";
 
 export const metadata: Metadata = pageMetadata(
   "/bulk-vcard-qr-code-generator",
-  "Bulk vCard QR Code Generator – QR Studio",
+  "Bulk vCard QR Code Generator – QR Stud",
   "Create a local vCard QR code from contact fields and save a PNG with the working QR workflow.",
 );
 const border = "outline outline-1 -outline-offset-1 outline-(--border-subtle)";

@@ -30,6 +30,6 @@ export function pageMetadata(path: PublicPath, title: string, description: strin
     title: { absolute: title },
     description,
     alternates: { canonical: url },
-    openGraph: { type: "website", url, title, description, siteName: "QR Studio" },
+    openGraph: { type: "website", url, title, description, siteName: "QR Stud" },
   };
 }

@@ -69,17 +69,17 @@ function Comparison() {
 
 function BulkFaq() {
   const answers = [
-    ["Do I need to download any software?", "No. Use a modern web browser. Download only your finished images or ZIP archive. An offline/PWA version is not part of launch."],
+     ["Do I need to download software?", "Use a modern web browser. Download only the finished PNGs or ZIP archive. An offline or PWA version is not part of the launch scope."],
     ["Are static QR codes permanent?", "A static QR code has no built-in expiry. Its content cannot be changed after generation. A website it points to still needs to remain available, so check your destination before printing."],
-    ["Can I make QR codes from Excel?", "Yes. Choose an .xlsx or .csv file, select the worksheet and content column, and optionally select a column for file names. Legacy .xls files are not supported; save them as .xlsx or CSV first."],
-    ["Can I add a logo or text caption?", "Not yet. PNG generation, colours, size, margin, and error correction are available. Centre logos, text captions, SVG export, and PDF labels are planned enhancements."],
-    ["How many QR codes can I generate?", "Browser capacity depends on your device, image size, and content. Keep batches manageable and split very large lists. A tested launch soft cap is still pending; there is no account or signup requirement."],
+     ["Can I make QR codes from Excel?", "Yes. Choose an .xlsx or .csv file, select the worksheet and content column, and optionally choose a file-name column. Legacy .xls files are not supported, so save them as .xlsx or CSV first."],
+     ["Can I add a logo or text caption?", "PNG generation, colours, size, margin, and error correction are available now. Centre logos, text captions, SVG export, and PDF labels are planned enhancements."],
+     ["How many QR codes can I generate?", "Browser capacity depends on your device, image size, and content. Keep batches manageable and split very large lists. A tested launch soft cap is still pending, and an account is not required."],
   ];
   return (
     <section id="faq" className={`${sectionClass} lg:flex-row`}>
       <div className="flex flex-col gap-6 lg:w-96 lg:shrink-0">
-        <h2 className={headingClass}>A few things you might be wondering</h2>
-        <p className={`${bodyClass} hidden lg:block`}>Practical answers before you start your next batch.</p>
+         <h2 className={headingClass}>Questions before you generate?</h2>
+         <p className={`${bodyClass} hidden lg:block`}>Practical answers about input files, output, privacy, and batch size.</p>
         <div className="hidden flex-col gap-2 rounded-2xl bg-(--surface-subtle) p-4 lg:flex">
           <p className="text-xs leading-4 font-bold text-(--action-primary)">BATCH LIMIT · TESTING PENDING</p>
           <p className={bodyClass}>The launch soft cap will be set after browser testing.</p>
@@ -103,12 +103,12 @@ export function BulkQrContent() {
   return (
     <>
       <Section id="how-it-works">
-        <h2 className={headingClass}>A batch in three simple steps</h2>
+     <h2 className={headingClass}>Make your batch in three steps</h2>
         <ol className="grid gap-4 lg:grid-cols-3 lg:gap-6">
           {[
-            ["01", "Add your list", "Paste one value per line, or choose a CSV or Excel file from your device.", "URL / text  ·  CSV / Excel"],
-            ["02", "Set your options", "Choose image size, margin, colours, and error correction. Check a sample.", "512 px  ·  M correction"],
-            ["03", "Download the ZIP", "Generate the batch, then save every image with sensible file names.", "labels.zip  →  named PNGs"],
+             ["01", "Add your list", "Paste one URL or text value per line, or choose a CSV or Excel file from your device.", "URL / text  ·  CSV / Excel"],
+             ["02", "Set your options", "Choose the image size, quiet-zone margin, colours, and error correction for the batch.", "512 px  ·  M correction"],
+             ["03", "Download the ZIP", "Generate the batch, review a preview, and save each image with a safe file name.", "labels.zip  →  named PNGs"],
           ].map(([number, title, description, example], index) => (
             <li key={number} className={`${cardClass} ${index === 1 ? "max-lg:bg-(--surface-primary)" : ""}`}>
               <span className="text-[57px] leading-16 font-bold text-(--action-primary)">{number}</span>
@@ -121,19 +121,19 @@ export function BulkQrContent() {
       </Section>
 
       <Section id="options">
-        <h2 className={headingClass}>The right options. Without the guesswork.</h2>
+         <h2 className={headingClass}>Choose the settings for every code</h2>
         <div className="grid gap-6 lg:grid-cols-[minmax(0,768fr)_minmax(0,520fr)]">
           <article className={cardClass}>
-            <h3 className={titleClass}>Size &amp; margin</h3>
-            <p className={`${bodyClass} max-w-[560px]`}>Choose pixel dimensions and a quiet zone; keep at least four modules of clear space.</p>
+             <h3 className={titleClass}>Size and quiet zone</h3>
+             <p className={`${bodyClass} max-w-[560px]`}>Choose pixel dimensions and leave at least four modules of clear space around the pattern.</p>
             <div className="flex min-h-24 items-center gap-4 rounded-2xl bg-(--surface-canvas) p-4 lg:gap-6">
               <QrCode aria-hidden="true" className="size-16 shrink-0 text-(--text-primary)" />
               <p className="text-sm leading-6 text-(--text-secondary) lg:text-base">512 × 512 px<br /><span className="lg:hidden">4-module border</span><span className="hidden lg:inline">4-module clear border</span></p>
             </div>
           </article>
           <article className={`${cardClass} lg:bg-(--surface-primary)`}>
-            <h3 className={titleClass}>Colour &amp; formats</h3>
-            <p className={bodyClass}>High contrast first. PNG at launch; SVG export is a planned enhancement.</p>
+             <h3 className={titleClass}>Colour and format</h3>
+             <p className={bodyClass}>Use strong contrast for easier scanning. PNG is available now; SVG export is planned.</p>
             <div className="flex min-h-20 items-center gap-4 rounded-2xl bg-(--surface-canvas) p-4 lg:min-h-24 lg:bg-(--surface-default)">
               <span aria-label="Dark foreground" className="size-12 shrink-0 rounded-2xl border border-(--border-subtle) bg-(--action-primary)" />
               <span aria-label="Light background" className="size-12 shrink-0 rounded-2xl border border-(--border-subtle) bg-(--surface-default)" />
@@ -148,8 +148,8 @@ export function BulkQrContent() {
             </div>
           </article>
           <article className={`${cardClass} lg:bg-(--surface-subtle)`}>
-            <h3 className={titleClass}>Logo &amp; captions</h3>
-            <p className={bodyClass}>Planned next: centre logos with higher correction and optional text captions.</p>
+             <h3 className={titleClass}>Logos and captions</h3>
+             <p className={bodyClass}>Centre logos and text captions are planned for a later release.</p>
             <div className="hidden min-h-12 items-center gap-2 rounded-2xl bg-(--surface-default) px-4 py-2 lg:flex">
               <ImagePlus aria-hidden="true" className="size-6 text-(--action-primary)" />
               <span className="text-xs leading-4 font-bold text-(--action-primary)">PLANNED NEXT</span>
@@ -165,8 +165,8 @@ export function BulkQrContent() {
       <Section id="spreadsheets">
         <div className="flex flex-col gap-6 rounded-3xl bg-(--surface-primary) p-6 lg:grid lg:grid-cols-[minmax(0,592fr)_minmax(0,608fr)] lg:items-center lg:gap-12 lg:p-8">
           <div className="flex min-w-0 flex-col gap-6">
-            <h2 className={headingClass}>Your spreadsheet is already the starting point.</h2>
-            <p className={bodyClass}>Upload Excel or CSV, choose the content column, and name each file from another column. Export Google Sheets as CSV for the same workflow; tab-separated paste is planned next.</p>
+             <h2 className={headingClass}>Starting from Excel or CSV?</h2>
+             <p className={bodyClass}>Choose a content column, optionally name files from another column, and generate the batch locally. Export a Google Sheets tab as CSV for the same workflow; tab-separated paste is planned.</p>
             <Link href="/bulk-qr-code-generator-from-excel" className={`${buttonClass} self-stretch lg:self-start`}><span className="lg:hidden">Open Excel &amp; CSV workflow</span><span className="hidden lg:inline">Generate from Excel &amp; CSV</span></Link>
           </div>
           <div className="hidden min-w-0 flex-1 flex-col gap-4 rounded-3xl bg-(--surface-default) p-6 lg:flex">
@@ -188,12 +188,12 @@ export function BulkQrContent() {
       </Section>
 
       <Section id="use-cases">
-        <h2 className={headingClass}>Built for the list you already have.</h2>
+         <h2 className={headingClass}>Works with the lists you already manage</h2>
         <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
           {[
-            { title: "Events & classrooms", description: "Tickets, activity links, resource sheets, and handouts.", file: "event-ticket-001.png", Icon: Ticket },
-            { title: "Inventory & packaging", description: "Asset records, product pages, and item-specific labels.", file: "asset-tag-001.png", Icon: Package },
-            { title: "Menus & marketing", description: "Location menus, printed campaigns, and useful destination links.", file: "menu-location-001.png", Icon: Utensils },
+             { title: "Events and classrooms", description: "Create codes for tickets, activity links, resource sheets, and handouts.", file: "event-ticket-001.png", Icon: Ticket },
+             { title: "Inventory and packaging", description: "Label assets, products, packages, and item-specific records.", file: "asset-tag-001.png", Icon: Package },
+             { title: "Menus and marketing", description: "Share location menus, campaign pages, and useful destination links.", file: "menu-location-001.png", Icon: Utensils },
           ].map(({ title, description, file, Icon }, index) => (
             <article key={title} className={`flex flex-col gap-2 ${dividerClass} py-4 lg:gap-4 lg:rounded-3xl lg:p-6 lg:after:hidden ${index === 1 ? "lg:bg-(--surface-subtle)" : "lg:bg-(--surface-default)"}`}>
               <Icon aria-hidden="true" className="size-6 text-(--action-primary) lg:size-8" />
@@ -207,30 +207,30 @@ export function BulkQrContent() {
 
       <Section id="privacy">
         <div className="flex flex-col gap-6 rounded-3xl bg-(--action-primary) p-6 text-(--text-on-primary) lg:grid lg:grid-cols-[minmax(0,672fr)_minmax(0,528fr)] lg:items-center lg:gap-12 lg:p-8">
-          <div className="flex min-w-0 flex-col gap-6 lg:gap-4">
+             <div className="flex min-w-0 flex-col gap-6 lg:gap-4">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
               <ArtworkIcon name="privacy" size={80} />
-              <h2 className="min-w-0 text-[32px] leading-10 font-bold">Your batch data never leaves your browser.</h2>
+               <h2 className="min-w-0 text-[32px] leading-10 font-bold">Your batch stays in your browser.</h2>
             </div>
             <div className="flex gap-3 lg:gap-4"><ShieldCheck aria-hidden="true" className="size-6 shrink-0 lg:size-8" /><p className="text-base leading-6"><span className="lg:hidden">Files and QR content are processed locally, never uploaded.</span><span className="hidden lg:inline">Your data stays here. Files and QR content are processed in your browser, never uploaded.</span></p></div>
-            <p className="text-sm leading-6 lg:text-base">This promise covers QR content and imported files. Separate disclosures about site hosting and analytics must be finalized and published before launch.</p>
+             <p className="text-sm leading-6 lg:text-base">This applies to your QR content and imported files. The privacy page explains the separate request data a website may receive.</p>
           </div>
           <ul className="hidden min-w-0 flex-1 flex-col gap-6 lg:flex">{["Import on your device", "Generate in your browser", "Save directly to your files"].map((label) => <li key={label} className="flex items-center gap-3 text-base leading-6"><CircleCheck aria-hidden="true" className="size-6 shrink-0" />{label}</li>)}</ul>
         </div>
       </Section>
 
       <Section id="comparison">
-        <h2 className={headingClass}>Free or paid? Start with what you need.</h2>
+         <h2 className={headingClass}>Static QR images or managed QR services?</h2>
         <Comparison />
         <p className="max-w-[640px] text-sm leading-6 text-(--text-secondary) lg:text-base">This compares product categories, not verified vendor plans. Check each provider’s current features before choosing.</p>
       </Section>
 
       <Section id="print-tips">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
+         <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
           <div className={`flex flex-col gap-6 rounded-3xl ${insetBorderClass} bg-(--surface-default) p-6 lg:w-[min(768px,60%)] lg:shrink-0 lg:outline-0 lg:bg-(--surface-subtle) lg:p-8`}>
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
               <ArtworkIcon name="printSize" size={64} />
-              <h2 className={`min-w-0 ${headingClass}`}>A good code deserves a good print.</h2>
+               <h2 className={`min-w-0 ${headingClass}`}>Print a code you can scan.</h2>
             </div>
             <p className={`${bodyClass} hidden max-w-[600px] lg:block`}>Keep a four-module quiet zone. Use a dark foreground on a light background. Test a printed sample at its intended size and distance before producing a full run.</p>
             <p className={`${bodyClass} lg:hidden`}>Before printing the whole batch, check a sample at its intended size and scan distance.</p>
@@ -249,7 +249,7 @@ export function BulkQrContent() {
       <BulkFaq />
 
       <Section>
-        <h2 className={headingClass}>Keep your next step simple.</h2>
+         <h2 className={headingClass}>Choose your next step</h2>
         <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
           {[
             { title: "From Excel & CSV", description: "Map spreadsheet columns and keep your export organized.", label: "Open spreadsheet workflow", href: "/bulk-qr-code-generator-from-excel", Icon: Sheet },

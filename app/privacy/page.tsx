@@ -5,8 +5,8 @@ import { StructuredData } from "@/components/site/structured-data";
 
 export const metadata: Metadata = pageMetadata(
   "/privacy",
-  "Privacy – QR Studio",
-  "See how QR Studio handles pasted content and spreadsheet files. QR generation runs locally in your browser with no account required.",
+  "Privacy | QR Stud",
+  "See how QR Stud handles pasted content and spreadsheet files. QR generation, parsing, and ZIP creation happen locally in your browser.",
 );
 
 export default function PrivacyPage() {
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
         data={{
           "@context": "https://schema.org",
           "@type": "PrivacyPolicy",
-          name: "QR Studio Privacy",
+          name: "QR Stud Privacy",
           description: metadata.description,
         }}
       />
@@ -31,7 +31,9 @@ export default function PrivacyPage() {
           </nav>
           <h1 className="text-[32px] leading-10 font-bold lg:text-[57px] lg:leading-16">Privacy</h1>
           <p className="max-w-[72ch] text-base leading-6 text-[var(--text-secondary)]">
-            QR Studio is designed so that pasted content and imported spreadsheet rows stay on your device while you create QR codes. No account is needed to use the current tools.
+            QR Stud is designed so pasted content and imported spreadsheet rows
+            stay on your device while you create QR codes. The current tools work
+            without an account.
           </p>
           <p className="text-sm leading-6 text-[var(--text-secondary)]">Last updated: <time dateTime="2026-10-08">8 October 2026</time></p>
         </header>
@@ -47,28 +49,37 @@ export default function PrivacyPage() {
           <section className="flex flex-col gap-2" aria-labelledby="not-collected">
             <h2 id="not-collected" className="text-[22px] leading-7 font-bold">What the current tools do not collect</h2>
             <p className="leading-6 text-[var(--text-secondary)]">
-              The current implementation does not require an account, collect an email address, add analytics, or automatically save your input data. Do not put sensitive information into a public computer or a file you share with someone else.
+              The current tools do not require an account, request an email address,
+              use analytics, or automatically save your input data. Avoid entering
+              sensitive information on a public computer or in a file you share
+              with someone else.
             </p>
           </section>
 
           <section className="flex flex-col gap-2" aria-labelledby="hosting-logs">
             <h2 id="hosting-logs" className="text-[22px] leading-7 font-bold">Hosting and standard request data</h2>
             <p className="leading-6 text-[var(--text-secondary)]">
-              Opening a website can create standard request records such as an IP address, timestamp, user agent, and requested path in the hosting provider’s systems. The final production hosting provider, retention period, and operator identity are still to be confirmed, so this page does not make a promise about their practices. Those details should be updated before launch.
+              Opening a website can create standard request records such as an IP
+              address, timestamp, user agent, and requested path in the hosting
+              provider’s systems. The final production provider, retention period,
+              and operator identity still need to be documented before launch.
             </p>
           </section>
 
           <section className="flex flex-col gap-2" aria-labelledby="browser-controls">
             <h2 id="browser-controls" className="text-[22px] leading-7 font-bold">Your browser controls the files</h2>
             <p className="leading-6 text-[var(--text-secondary)]">
-              Imported files remain available to the page only while the browser session needs them. Closing or refreshing the page can discard the current batch. The generator does not automatically upload, archive, or sync those files.
+              Imported files remain available to the page only while the browser
+              session needs them. Closing or refreshing the page can discard the
+              current batch. The generator does not upload, archive, or sync those
+              files automatically.
             </p>
           </section>
 
           <section className="flex flex-col gap-2" aria-labelledby="privacy-questions">
             <h2 id="privacy-questions" className="text-[22px] leading-7 font-bold">Questions and updates</h2>
             <p className="leading-6 text-[var(--text-secondary)]">
-              A public contact channel has not been configured yet. Review the <Link href="/about" className="font-bold text-[var(--action-primary)] underline underline-offset-4">About page</Link> for the current project status, or return to the <Link href="/bulk-qr-code-generator" className="font-bold text-[var(--action-primary)] underline underline-offset-4">bulk QR code generator</Link> to use the local workflow.
+              A public contact channel has not been configured yet. Review the <Link href="/about" className="font-bold text-[var(--action-primary)] underline underline-offset-4">About page</Link> for the current project status, or return to the <Link href="/bulk-qr-code-generator" className="font-bold text-[var(--action-primary)] underline underline-offset-4">bulk QR code generator</Link> to create a batch locally.
             </p>
           </section>
         </article>

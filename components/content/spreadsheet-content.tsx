@@ -25,13 +25,13 @@ function Section({ id, children }: { id?: string; children: ReactNode }) {
 function ImportWorkflow() {
   return (
     <Section id="how-it-works">
-      <h2 className={headingClass}>A clean spreadsheet.<br className="lg:hidden" /> A clean export.</h2>
+       <h2 className={headingClass}>Turn a spreadsheet into a named ZIP.</h2>
       <ol className="grid gap-4 lg:grid-cols-3 lg:gap-6">
         <li className={cardClass}>
           <p className={`${eyebrowClass} hidden lg:block`}>01 / PREPARE</p>
-          <h3 className={titleClass}><span className="lg:hidden">1 / </span>Prepare two columns</h3>
-          <p className={`${bodyClass} hidden lg:block`}>Put your QR content in one column. Add an optional file-name column.</p>
-          <p className={`${bodyClass} lg:hidden`}>One column for QR content. One optional column for file names.</p>
+           <h3 className={titleClass}><span className="lg:hidden">1 / </span>Prepare your columns</h3>
+           <p className={`${bodyClass} hidden lg:block`}>Put the value to encode in one column. Add an optional column for file names.</p>
+           <p className={`${bodyClass} lg:hidden`}>One column for QR content. Add another for file names when needed.</p>
           <div className={`${miniClass} hidden lg:flex`}>
             <table className="w-full table-fixed text-left text-xs leading-4">
               <caption className="sr-only">Fictional product data with product name and URL columns</caption>
@@ -43,9 +43,9 @@ function ImportWorkflow() {
         </li>
         <li className={cardClass}>
           <p className={`${eyebrowClass} hidden lg:block`}>02 / MAP</p>
-          <h3 className={titleClass}><span className="lg:hidden">2 / </span>Check the mapping</h3>
-          <p className={`${bodyClass} hidden lg:block`}>Choose the worksheet and columns. Review skipped or invalid rows.</p>
-          <p className={`${bodyClass} lg:hidden`}>Choose your worksheet and columns, then review the rows.</p>
+           <h3 className={titleClass}><span className="lg:hidden">2 / </span>Map and review rows</h3>
+           <p className={`${bodyClass} hidden lg:block`}>Choose the worksheet and columns, then review skipped or invalid rows before generating.</p>
+           <p className={`${bodyClass} lg:hidden`}>Choose the worksheet and columns, then check the rows before generating.</p>
           <dl className={`${miniClass} hidden lg:flex`}>
             {[["Worksheet", "Products"], ["url", "QR content"], ["product_name", "File name"]].map(([source, target]) => <div key={source} className="grid grid-cols-[1fr_16px_1fr] items-center gap-3"><dt className="text-(--text-primary)">{source}</dt><ArrowRight aria-hidden="true" className="size-4 text-(--action-primary)" /><dd className="font-bold text-(--action-primary)">{target}</dd></div>)}
           </dl>
@@ -53,9 +53,9 @@ function ImportWorkflow() {
         </li>
         <li className={cardClass}>
           <p className={`${eyebrowClass} hidden lg:block`}>03 / EXPORT</p>
-          <h3 className={titleClass}><span className="lg:hidden">3 / </span>Generate your batch</h3>
-          <p className={`${bodyClass} hidden lg:block`}>Set the same image options for every code, then download one ZIP.</p>
-          <p className={`${bodyClass} lg:hidden`}>Apply the same image settings to every code, then export one ZIP.</p>
+           <h3 className={titleClass}><span className="lg:hidden">3 / </span>Generate the batch</h3>
+           <p className={`${bodyClass} hidden lg:block`}>Set shared image options for every code, then download one ZIP with safe file names.</p>
+           <p className={`${bodyClass} lg:hidden`}>Apply shared image settings, then download one ZIP of named PNGs.</p>
           <div className={`${miniClass} hidden lg:flex`}>
             <p className="flex items-center gap-2 font-bold text-(--action-primary)"><Archive aria-hidden="true" className="size-4" />qr-codes.zip</p>
             <p className="text-(--text-primary)">Oak chair.png</p><p className="text-(--text-primary)">Desk lamp.png</p>
@@ -72,11 +72,11 @@ function Templates() {
     <section id="templates" className="grid grid-cols-1 lg:grid-cols-[minmax(0,832fr)_minmax(0,456fr)] lg:items-start lg:gap-6 lg:px-16 lg:py-12">
       <div className="px-6 py-8 lg:p-0">
         <article className={`flex min-w-0 flex-col gap-4 rounded-3xl ${insetBorderClass} bg-(--surface-default) p-6 lg:gap-6 lg:p-8`}>
-          <p className={`${eyebrowClass} hidden lg:block`}>A HEAD START / CSV + XLSX</p>
+           <p className={`${eyebrowClass} hidden lg:block`}>READY-TO-USE / CSV + XLSX</p>
           <div className="flex flex-col gap-4 lg:gap-2">
-            <h2 className={headingClass}>Skip the blank spreadsheet.</h2>
-            <p className={`${bodyClass} hidden max-w-[640px] lg:block`}>Our example uses product_name and url columns. Replace the fictional sample rows with your own data, leaving one header row.</p>
-            <p className={`${bodyClass} lg:hidden`}>Use product_name and url headers. Replace the fictional rows with your own data.</p>
+             <h2 className={headingClass}>Start with a sample spreadsheet.</h2>
+             <p className={`${bodyClass} hidden max-w-[640px] lg:block`}>The example uses product_name and url columns. Replace the sample rows with your data and keep one header row.</p>
+             <p className={`${bodyClass} lg:hidden`}>Use product_name and url headers, then replace the sample rows with your data.</p>
           </div>
           <div className={`flex flex-col gap-4 rounded-3xl ${insetBorderClass} bg-(--surface-canvas) p-4`}>
             <p className="hidden items-center gap-2 text-xs leading-4 font-bold text-(--text-primary) lg:flex"><Sheet aria-hidden="true" className="size-4 text-(--action-primary)" />SAMPLE WORKSHEET / PRODUCTS</p>
@@ -100,16 +100,16 @@ function Templates() {
       <div className="px-6 py-8 lg:p-0">
         <article className={`flex min-w-0 flex-col gap-4 rounded-3xl ${insetBorderClass} bg-(--surface-primary) p-6 lg:p-8`}>
           <p className={`${eyebrowClass} hidden lg:block`}>FROM YOUR EXISTING SHEET</p>
-          <h2 className={titleClass}>Working in Google Sheets?</h2>
-          <p className={`${bodyClass} hidden lg:block`}>Export the tab you want as CSV, then choose that file in the importer above.</p>
-          <p className={`${bodyClass} lg:hidden`}>Export the tab you want, then choose the CSV in the importer above.</p>
+           <h2 className={titleClass}>Using Google Sheets?</h2>
+           <p className={`${bodyClass} hidden lg:block`}>Export the tab you need as CSV, then choose that file in the importer above.</p>
+           <p className={`${bodyClass} lg:hidden`}>Export the tab you need, then choose the CSV in the importer above.</p>
           <div className={`flex flex-col gap-1 rounded-2xl ${insetBorderClass} bg-(--surface-default) p-4 lg:gap-3`}>
             <p className="text-xs leading-4 text-(--action-primary) lg:font-bold">File → Download</p>
             <p className="text-sm leading-6 text-(--text-primary) lg:text-base lg:font-bold lg:text-(--action-primary)">Comma-separated values (.csv)</p>
             <p className="hidden items-center gap-2 text-xs leading-4 text-(--text-secondary) lg:flex"><FileText aria-hidden="true" className="size-4 text-(--action-primary)" />your-sheet.csv</p>
           </div>
-          <p className={`${bodyClass} hidden lg:block`}>No Google account connection needed. Tab-separated paste is planned.</p>
-          <p className={`${bodyClass} lg:hidden`}>No Google account connection. Local CSV import only; tab-separated paste is planned.</p>
+           <p className={`${bodyClass} hidden lg:block`}>The tool reads the CSV from your device. A direct Google Sheets connection and tab-separated paste are planned.</p>
+           <p className={`${bodyClass} lg:hidden`}>Use a local CSV export. Direct Sheets connection and tab-separated paste are planned.</p>
           <div className="hidden flex-col gap-3 lg:flex"><Link href="#generator" className={primaryButton}>Import CSV above</Link><p className="text-xs leading-4 text-(--text-secondary)">Local processing. No spreadsheet uploads.</p></div>
         </article>
       </div>
@@ -142,7 +142,7 @@ function DataCleanup() {
   ];
   return (
     <Section id="data-cleanup">
-      <h2 className={`${headingClass} max-w-[880px]`}>Know exactly what happens to your rows.</h2>
+       <h2 className={`${headingClass} max-w-[880px]`}>Know how each row becomes a file.</h2>
       <div className="grid gap-6 lg:grid-cols-2">
         {cards.map(({ title, Icon, desktop, mobile, context, example, mobileExample, note, mobileNote }) => (
           <article key={title} className={cardClass}>
@@ -169,11 +169,11 @@ function SpreadsheetFaq() {
     ["Does my spreadsheet leave my device?", "No. CSV and XLSX parsing, QR generation, and ZIP creation happen in your browser. The importer does not send your file or QR content to a server, and it does not connect to your Google account."],
   ];
   return (
-    <section id="faq" className="flex flex-col gap-6 px-6 py-8 lg:flex-row lg:px-16 lg:py-12">
+     <section id="faq" className="flex flex-col gap-6 px-6 py-8 lg:flex-row lg:px-16 lg:py-12">
       <div className="flex flex-col gap-4 lg:w-[400px] lg:shrink-0">
         <p className={`${eyebrowClass} hidden lg:block`}>GOOD TO KNOW</p>
-        <h2 className="text-[22px] leading-7 font-bold text-(--text-primary) lg:text-[32px] lg:leading-10">Questions before you import?</h2>
-        <p className={`${bodyClass} hidden lg:block`}>A few practical details before you turn a worksheet into a neatly named set of codes.</p>
+         <h2 className="text-[22px] leading-7 font-bold text-(--text-primary) lg:text-[32px] lg:leading-10">Questions before you import?</h2>
+         <p className={`${bodyClass} hidden lg:block`}>A few practical details before you turn a worksheet into named QR codes.</p>
         <p className="hidden gap-4 border-t border-(--border-subtle) pt-4 text-base leading-6 text-(--text-secondary) lg:flex"><ShieldCheck aria-hidden="true" className="size-6 shrink-0 text-(--action-primary)" />Your file stays on your device. Processing happens in your browser.</p>
       </div>
       <div className={`min-w-0 flex-1 rounded-3xl ${insetBorderClass} bg-(--surface-default) p-4 lg:p-6`}>
@@ -196,7 +196,7 @@ function RelatedContent() {
   ] satisfies { title: string; artwork: ArtworkName; desktop: string; mobile: string; label: string; href: string }[];
   return (
     <Section>
-      <div className="flex items-center justify-between gap-6"><h2 className="text-[22px] leading-7 font-bold text-(--text-primary) lg:text-[32px] lg:leading-10">Useful next steps</h2><p className="hidden text-xs leading-4 font-bold text-(--text-secondary) lg:block">TOOLS &amp; PRACTICAL GUIDES</p></div>
+       <div className="flex items-center justify-between gap-6"><h2 className="text-[22px] leading-7 font-bold text-(--text-primary) lg:text-[32px] lg:leading-10">Continue with your batch</h2><p className="hidden text-xs leading-4 font-bold text-(--text-secondary) lg:block">TOOLS &amp; PRACTICAL GUIDES</p></div>
       <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
         {cards.map(({ title, artwork, desktop, mobile, label, href }, index) => (
           <article key={title} className={`flex min-w-0 flex-col gap-2 rounded-3xl ${insetBorderClass} bg-(--surface-default) p-4 lg:gap-4 lg:p-6 ${index === 0 ? "lg:bg-(--surface-primary)" : ""}`}>

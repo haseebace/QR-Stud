@@ -8,7 +8,7 @@ import { ArtworkIcon } from "@/components/ui/artwork-icon";
 
 export const metadata: Metadata = pageMetadata(
   "/bulk-barcode-and-qr-code-generator",
-  "Bulk Barcode and QR Code Generator – QR Studio",
+  "Bulk Barcode and QR Code Generator – QR Stud",
   "Explore the planned bulk barcode workflow alongside the working local QR code generator.",
 );
 const border = "outline outline-1 -outline-offset-1 outline-(--border-subtle)";

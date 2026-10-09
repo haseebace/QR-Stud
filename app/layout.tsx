@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { MotionConfig } from "framer-motion";
 import { SITE_URL } from "@/lib/seo";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/site/site-header";
@@ -13,7 +14,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "QR Studio – Free, Private QR Tools", template: "%s | QR Studio" },
+  title: { default: "QR Stud – Free, Private QR Tools", template: "%s | QR Stud" },
   description: "Make QR codes from a list, CSV, or Excel file. Free tools, local processing, and no account required.",
 };
 
@@ -25,12 +26,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${jakarta.variable} font-primary min-h-full antialiased`}
     >
       <body>
-        <a href="#main-content" className="sr-only z-50 rounded-2xl bg-(--action-primary) p-4 text-(--text-on-primary) focus:not-sr-only focus:absolute focus:top-4 focus:left-4">Skip to content</a>
-        <SiteHeader />
-        <div className="mx-auto w-full max-w-[1440px]">
-          {children}
-        </div>
-        <SiteFooter />
+        <MotionConfig reducedMotion="user">
+          <a href="#main-content" className="sr-only z-50 rounded-2xl bg-(--action-primary) p-4 text-(--text-on-primary) focus:not-sr-only focus:absolute focus:top-4 focus:left-4">Skip to content</a>
+          <SiteHeader />
+          <div className="mx-auto w-full max-w-[1440px]">
+            {children}
+          </div>
+          <SiteFooter />
+        </MotionConfig>
       </body>
     </html>
   );

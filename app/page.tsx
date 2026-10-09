@@ -4,8 +4,8 @@ import { HomePage } from "@/components/pages/home-page";
 
 export const metadata: Metadata = pageMetadata(
   "/",
-  "QR Studio — Free, Private QR Code Tools",
-  "Turn a list or spreadsheet into a complete batch of QR codes. Explore QR Studio’s free bulk QR generator, Excel and CSV workflow, and practical QR tips.",
+  "QR Stud – Free Online Tools, No Signup",
+  "Create QR codes in bulk from a list, CSV, or Excel file. Preview your batch, download a named ZIP, and keep your data in your browser.",
 );
 
 export default function Page() {

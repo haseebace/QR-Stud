@@ -6,8 +6,8 @@ import { SpreadsheetQrTool } from "@/components/tools/spreadsheet-qr-tool";
 
 export const metadata: Metadata = pageMetadata(
   "/bulk-qr-code-generator-from-excel",
-  "Bulk QR Code Generator from Excel & CSV – Free",
-  "Turn Excel XLSX or CSV rows into QR codes. Choose your worksheet, map content and file-name columns, and download a PNG ZIP with local browser processing.",
+  "Bulk QR Code Generator from Excel & CSV",
+  "Turn Excel XLSX or CSV rows into QR codes in one batch. Map content and file-name columns, preview your rows, and download a PNG ZIP in your browser.",
 );
 
 export default function SpreadsheetQrPage() {
@@ -25,10 +25,13 @@ export default function SpreadsheetQrPage() {
         </nav>
         <h1 className="text-[32px] leading-10 font-bold text-(--text-primary) lg:text-[57px] lg:leading-16">Bulk QR Code Generator from Excel</h1>
         <p className="hidden text-base leading-6 text-(--text-secondary) lg:block">
-          Make a QR code for each spreadsheet row. Map Excel or CSV columns to QR content and file names, then review your batch. Designed for local processing.
+          Turn an Excel or CSV spreadsheet into named QR codes in one batch. Map
+          a content column, choose an optional file-name column, preview the rows,
+          and download a PNG ZIP. Processing stays in your browser.
         </p>
         <p className="text-base leading-6 text-(--text-secondary) lg:hidden">
-          Turn spreadsheet rows into named QR codes. Choose Excel or CSV, map your columns, and review the data locally.
+          Turn spreadsheet rows into named QR codes. Choose Excel or CSV, map your
+          columns, and review the data in your browser.
         </p>
       </header>
       <section id="generator" aria-label="Excel and CSV QR code generator" className="px-6 pb-6 lg:px-16 lg:pb-12">

@@ -26,7 +26,7 @@ function ColorField({ label, value, onChange }: { label: string; value: string; 
 }
 
 export function BulkQrTool({ inputRows }: { inputRows?: QrRow[] }) {
-  const [text, setText] = useState(example);
+  const [text, setText] = useState("");
   const [tab, setTab] = useState<"paste" | "upload">("paste");
   const [uploadedRows, setUploadedRows] = useState<QrRow[]>([]);
   const [settings, setSettings] = useState<QrSettings>(defaultSettings);
@@ -47,7 +47,7 @@ export function BulkQrTool({ inputRows }: { inputRows?: QrRow[] }) {
   async function save(kind: "png" | "zip") {
     const result = batch.view.phase === "done" ? batch.view : await batch.generate(rows, settings, deduplicate);
     if (!result) return;
-    if (kind === "zip" && result.zipUrl) downloadUrl(result.zipUrl, "qr-studio-batch.zip");
+    if (kind === "zip" && result.zipUrl) downloadUrl(result.zipUrl, "qr-stud-batch.zip");
     if (kind === "png") {
       const image = result.previews[selected] ?? result.previews[0];
       if (image) downloadUrl(image.url, image.filename);
@@ -56,7 +56,7 @@ export function BulkQrTool({ inputRows }: { inputRows?: QrRow[] }) {
   return <Card className="font-primary flex flex-col gap-4 p-4 lg:gap-6 lg:p-8">
     <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-8">
       <div className="flex min-w-0 flex-1 flex-col gap-4 lg:gap-6">
-        <h2 className={titleClass}>{inputRows ? "01 / Your mapped rows" : "01 / Add your data"}</h2>
+         <h2 className={titleClass}>{inputRows ? "01 / Review your mapped rows" : "01 / Add your data"}</h2>
         {!inputRows && <>
           <div role="tablist" aria-label="Input method" className="grid grid-cols-2 gap-2 rounded-[var(--radius-md)] bg-[var(--surface-subtle)] p-2">
             {(["paste", "upload"] as const).map(value => <button type="button" role="tab" key={value} id={`input-${value}`} aria-controls={`panel-${value}`} aria-selected={tab === value} tabIndex={tab === value ? 0 : -1} onClick={() => changeTab(value)} onKeyDown={e => {
@@ -74,7 +74,7 @@ export function BulkQrTool({ inputRows }: { inputRows?: QrRow[] }) {
         {inputRows && <p className="rounded-2xl bg-[var(--surface-canvas)] p-4 text-[var(--text-secondary)]">{prepared.length} mapped values are ready. Choose shared QR options, then generate your batch.</p>}
         <p className="text-sm leading-6 text-[var(--text-secondary)]">{prepared.length} items · Blank lines skipped · Whitespace trimmed</p>
         <div className="flex flex-col gap-4">
-          <h2 className={titleClass}>02 / Make them yours</h2>
+           <h2 className={titleClass}>02 / Set your QR options</h2>
           <div className="grid grid-cols-2 gap-4">
             <SelectField id="qr-size" label="Size" value={settings.size} onChange={e => updateSettings("size", Number(e.target.value))}>{[256, 512, 1024].map(v => <option value={v} key={v}>{v} px</option>)}</SelectField>
             <SelectField id="qr-margin" label="Margin" value={settings.margin} onChange={e => updateSettings("margin", Number(e.target.value))}>{[0, 2, 4, 8].map(v => <option value={v} key={v}>{v} modules</option>)}</SelectField>
@@ -88,9 +88,9 @@ export function BulkQrTool({ inputRows }: { inputRows?: QrRow[] }) {
         <label className="flex min-h-12 cursor-pointer items-center gap-3"><input type="checkbox" checked={deduplicate} onChange={e => { setDeduplicate(e.target.checked); batch.reset(); setSelected(0); }} className="size-6 shrink-0 accent-[var(--action-primary)]" /><span>Remove duplicate values</span></label>
         <div className="flex flex-col gap-2 sm:flex-row sm:gap-4">
           <Button disabled={running || !prepared.length} onClick={() => { setSelected(0); void batch.generate(rows, settings, deduplicate); }}>Generate {prepared.length} QR codes</Button>
-          <Button variant="secondary" onClick={() => { setText(example); setTab("paste"); batch.reset(); setSelected(0); }} disabled={Boolean(inputRows)}>Try an example</Button>
+         <Button variant="secondary" onClick={() => { setText(example); setTab("paste"); batch.reset(); setSelected(0); }} disabled={Boolean(inputRows)}>Try an example list</Button>
         </div>
-        {prepared.length > 1000 && <p className="rounded-2xl bg-[var(--status-warning-surface)] p-4 text-[var(--status-warning)]">This is a large batch. Keep images small or split your list to reduce memory use. Device-safe launch limits are still being tested.</p>}
+         {prepared.length > 1000 && <p className="rounded-2xl bg-[var(--status-warning-surface)] p-4 text-[var(--status-warning)]">This is a large batch. Smaller images or separate batches can reduce memory use. The tested launch limit is still being established.</p>}
         {settings.margin < 4 && <p className="text-sm leading-6 text-[var(--status-warning)]">A quiet zone of at least four modules is recommended for reliable scanning.</p>}
         {running && <div role="status" className="flex flex-col gap-4 rounded-2xl bg-[var(--surface-primary)] p-4">
           <p className="font-bold text-[var(--action-primary)]">{batch.view.stage} · {batch.view.percent}%</p>
@@ -101,8 +101,8 @@ export function BulkQrTool({ inputRows }: { inputRows?: QrRow[] }) {
         {batch.view.errors.length > 0 && <div role="alert" className="rounded-2xl bg-[var(--status-error-surface)] p-4 text-[var(--status-error)]"><p className="font-bold">Review your input</p><ul className="mt-2 list-inside list-disc">{batch.view.errors.slice(0, 10).map((e, i) => <li key={i}>{e}</li>)}</ul></div>}
       </div>
       <aside aria-label="QR preview and downloads" className="flex min-w-0 flex-col gap-4 rounded-[var(--radius-xl)] outline outline-1 -outline-offset-1 outline-[var(--border-subtle)] bg-[var(--surface-canvas)] p-4 lg:w-[416px] lg:shrink-0 lg:p-6">
-        <h2 className={titleClass}>03 / Preview &amp; save</h2>
-        <p className="text-sm leading-6 text-[var(--text-secondary)]">{batch.view.phase === "done" ? `${batch.view.count} generated codes · Check one before printing` : `${prepared.length} sample items · Check one before printing`}</p>
+         <h2 className={titleClass}>03 / Preview and download</h2>
+        <p className="text-sm leading-6 text-[var(--text-secondary)]">{batch.view.phase === "done" ? `${batch.view.count} generated codes · Check one before printing` : prepared.length ? `${prepared.length} items · Check one before printing` : "No items to preview yet"}</p>
         <div className="flex h-56 items-center justify-center rounded-[var(--radius-xl)] outline outline-1 -outline-offset-1 outline-[var(--border-subtle)] bg-[var(--surface-default)]">
           {currentPreview ? <Image src={currentPreview.url} alt={`QR code for ${currentPreview.filename}`} width={160} height={160} unoptimized className="size-40 object-contain" /> : <QrCode className="size-40" aria-hidden="true" />}
         </div>
@@ -118,7 +118,7 @@ export function BulkQrTool({ inputRows }: { inputRows?: QrRow[] }) {
         </div>
         <Button variant="secondary" disabled={running || !prepared.length} onClick={() => void save("png")}>Download this PNG</Button>
         <Button disabled={running || !prepared.length} onClick={() => void save("zip")}>Download {batch.view.count || prepared.length} codes · ZIP</Button>
-        <p aria-live="polite" className="text-xs leading-4 text-[var(--text-secondary)]">{batch.view.phase === "done" ? "Generated on your device · Test before printing" : "Illustrative preview · Scan tests pending"}</p>
+         <p aria-live="polite" className="text-xs leading-4 text-[var(--text-secondary)]">{batch.view.phase === "done" ? "Generated on your device · Scan a sample before printing" : "Preview area · Generate a batch to inspect real codes"}</p>
       </aside>
     </div>
     <PrivacyNote />

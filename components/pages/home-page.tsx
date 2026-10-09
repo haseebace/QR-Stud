@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Archive, ArrowUpRight, QrCode } from "lucide-react";
 import { ArtworkIcon, type ArtworkName } from "@/components/ui/artwork-icon";
 import { ButtonLink } from "@/components/ui/button";
+import { TactileLink } from "@/components/ui/motion";
 
 const bulkRoute = "/bulk-qr-code-generator";
 const spreadsheetRoute = "/bulk-qr-code-generator-from-excel";
@@ -54,7 +55,7 @@ function BatchIllustration() {
       aria-label="Illustrative example of a list becoming three named PNG files in one ZIP"
     >
       <p className="text-[22px] leading-7 font-bold">
-        A complete batch. In one ZIP.
+        From one list to a ready-to-use ZIP.
       </p>
       <div className="flex flex-col gap-2 rounded-[var(--radius-xl)] bg-[var(--surface-canvas)] p-4">
         <p className="text-xs leading-4 font-bold text-[var(--action-primary)]">
@@ -87,7 +88,7 @@ function BatchIllustration() {
           className="size-6 shrink-0 text-[var(--action-primary)]"
           aria-hidden="true"
         />
-        <p className="text-base leading-6 font-bold">One ZIP. All your files.</p>
+        <p className="text-base leading-6 font-bold">One ZIP containing every code.</p>
       </div>
       <figcaption className="text-xs leading-4 text-[var(--text-secondary)]">
         Example preview · PNG files, named from your list
@@ -101,13 +102,13 @@ function BatchIllustration() {
 
 function CardLink({ href, children }: { href: string; children: string }) {
   return (
-    <Link
+    <TactileLink
       href={href}
       className={`flex min-h-12 items-center justify-between gap-2 py-3 text-base leading-6 font-bold text-[var(--action-primary)] ${focusClass}`}
     >
       {children}
       <ArrowUpRight className="size-6 shrink-0" aria-hidden="true" />
-    </Link>
+    </TactileLink>
   );
 }
 
@@ -151,19 +152,20 @@ function ToolsHub() {
     >
       <div className="flex flex-col gap-2">
         <h2 id="tools-heading" className={titleClass}>
-          Your everyday QR toolkit
+          Tools for the lists you already manage
         </h2>
         <p className={`max-w-[640px] ${bodyClass}`}>
-          Start with the bulk generator. Choose a workflow that fits your data.
+          Start with the bulk QR code generator, then choose the workflow that
+          matches your source data.
         </p>
       </div>
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[minmax(0,640fr)_minmax(0,648fr)] lg:gap-6">
         <WorkflowCard
           artwork="batch"
-          title="Bulk QR generator"
-          description="Paste a list. Customize your codes. Download everything in one ZIP."
+          title="Bulk QR code generator"
+          description="Paste a list, set your options, and download every code in one named ZIP."
           href={bulkRoute}
-          linkLabel="Open bulk generator"
+          linkLabel="Open the bulk QR generator"
           className="bg-[var(--surface-primary)] lg:hidden"
         />
         <article
@@ -186,24 +188,24 @@ function ToolsHub() {
               </div>
             ))}
           </div>
-          <h3 className={titleClass}>Bulk QR generator</h3>
+          <h3 className={titleClass}>Bulk QR code generator</h3>
           <p className={bodyClass}>
-            Paste a list. Customize your codes. Download everything in one ZIP.
+            Paste a list, set your options, and download every code in one named ZIP.
           </p>
-          <CardLink href={bulkRoute}>Open bulk generator</CardLink>
+          <CardLink href={bulkRoute}>Open the bulk QR generator</CardLink>
         </article>
         <div className="flex min-w-0 flex-col gap-4 lg:flex-1 lg:gap-6">
           <WorkflowCard
             artwork="spreadsheet"
-            title="From Excel & CSV"
-            description="Select a worksheet, map your columns, and keep file names organized."
+            title="Bulk QR codes from Excel or CSV"
+            description="Choose a worksheet, map your columns, and name each exported file from your data."
             href={spreadsheetRoute}
-            linkLabel="Use a spreadsheet"
+            linkLabel="Generate from Excel or CSV"
           />
           <WorkflowCard
             artwork="guides"
-            title="Practical QR guides"
-            description="Learn about batch creation, print size, and error correction."
+            title="Practical QR code guides"
+            description="Learn how to prepare a batch, choose a print size, and use error correction."
             href="/guides"
             linkLabel="Explore the guides"
             className="bg-[var(--surface-subtle)]"
@@ -228,18 +230,18 @@ function PrivacyFeature() {
             id="privacy-heading"
             className={titleClass}
           >
-            Your data has
+            Your data stays
             <br />
-            one home. Yours.
+            on your device.
           </h2>
         </div>
         <div className="flex min-w-0 flex-1 flex-col items-start gap-4">
           <p className="text-sm leading-6 text-[var(--text-secondary)] lg:text-base">
-            QR content and spreadsheets are processed on your device. No account,
-            no email gate, and no upload of your batch data.
+            QR content and spreadsheets are processed on your device. You can
+            create a batch without an account or an email address.
           </p>
           <ButtonLink href="/privacy" variant="secondary">
-            How privacy works
+            See how privacy works
           </ButtonLink>
         </div>
       </div>
@@ -258,7 +260,7 @@ function PracticalReading() {
         id="guides-heading"
         className={`${titleClass} lg:w-[384px] lg:shrink-0`}
       >
-        A little know-how. A better scan.
+        Guides for clearer, more reliable QR codes.
       </h2>
       <div className="flex min-w-0 flex-col gap-4 lg:flex-1 lg:gap-0">
         {readingLinks.map((guide) => (
@@ -301,33 +303,35 @@ export function HomePage() {
         aria-labelledby="home-heading"
         className="flex flex-col gap-8 px-6 pt-12 pb-6 lg:grid lg:grid-cols-[minmax(0,704fr)_minmax(0,544fr)] lg:items-center lg:gap-16 lg:px-16 lg:pt-16 lg:pb-12"
       >
-        <div className="flex min-w-0 flex-col gap-4 lg:flex-1 lg:gap-6">
-          <p className="text-xs leading-4 font-bold text-[var(--action-primary)]">
-            FREE TOOLS. LESS BUSYWORK.
+        <div className="min-w-0">
+          <div className="flex min-w-0 flex-col gap-4 lg:flex-1 lg:gap-6">
+           <p className="text-xs leading-4 font-bold text-[var(--action-primary)]">
+             BULK QR CODES, MADE SIMPLE
           </p>
           <h1
             id="home-heading"
             className="text-[32px] leading-10 font-bold lg:text-[57px] lg:leading-[64px]"
           >
-            One list.
-            <br />
-            Every QR code.
+             Create QR codes
+             <br />
+             from one list.
           </h1>
           <p className={`max-w-[544px] ${bodyClass}`}>
-            Turn your spreadsheet into a complete set of QR codes. Free, private,
-            and made for the way you work.
+             Generate a batch of named QR codes from pasted text, CSV, or Excel.
+             Preview the result, download a ZIP, and keep your data in your browser.
           </p>
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
             <ButtonLink href={bulkRoute} variant="primary">
-              Create QR codes
+               Generate QR codes
             </ButtonLink>
             <ButtonLink href={spreadsheetRoute} variant="secondary">
-              Use a spreadsheet
+               Start from Excel or CSV
             </ButtonLink>
           </div>
           <p className="text-sm leading-6 text-[var(--text-secondary)]">
-            No signup · No email · Processed on your device
+             Free to use · No account required · Runs in your browser
           </p>
+          </div>
         </div>
         <BatchIllustration />
       </section>

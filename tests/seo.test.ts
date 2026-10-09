@@ -7,8 +7,15 @@ import { describe, expect, it, vi } from "vitest";
 import robots from "../app/robots";
 import sitemap from "../app/sitemap";
 import { pageMetadata, PUBLIC_ROUTES, SITE_URL } from "../lib/seo";
+import { articleMetadata } from "../lib/article-seo";
 
 const appDirectory = new URL("../app/", import.meta.url);
+const editorialPaths = [
+  "/best-bulk-qr-code-generators",
+  "/guides/how-to-make-qr-codes-in-bulk",
+  "/guides/qr-code-error-correction",
+  "/guides/qr-code-print-size",
+];
 const expectedPaths = [
   "/",
   "/about",
@@ -45,7 +52,7 @@ function exportedMetadata(file: URL): Metadata {
     const { outputText } = ts.transpileModule(`(${declaration.initializer.getText(source)})`, {
       compilerOptions: { target: ts.ScriptTarget.ES2017, module: ts.ModuleKind.None },
     });
-    return runInNewContext(outputText, { pageMetadata, SITE_URL, URL }) as Metadata;
+    return runInNewContext(outputText, { pageMetadata, articleMetadata, SITE_URL, URL }) as Metadata;
   }
   throw new Error(`No static metadata export in ${fileURLToPath(file)}`);
 }
@@ -76,11 +83,11 @@ describe("static page metadata", () => {
     expect(metadata.title).toEqual({ absolute: expect.any(String) });
     expect(metadata.description).toEqual(expect.any(String));
     expect(metadata.openGraph).toMatchObject({
-      type: "website",
+      type: editorialPaths.includes(path) ? "article" : "website",
       url,
       title: (metadata.title as { absolute: string }).absolute,
       description: metadata.description,
-      siteName: "QR Studio",
+      siteName: "QR Stud",
     });
     expect(new URL(url).origin).toBe("https://qrstud.com");
     expect(new URL(url).pathname).toBe(path);

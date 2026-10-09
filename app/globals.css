@@ -44,7 +44,9 @@
     outline: 2px solid var(--action-primary);
     outline-offset: 4px;
   }
-  button, summary, select {
+  button,
+  summary,
+  select {
     cursor: pointer;
   }
   button:disabled {
@@ -57,5 +59,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 }
