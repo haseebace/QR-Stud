@@ -38,21 +38,21 @@ export const SITE_URL = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 // Content dates are editorial values, not build or crawl timestamps. Update a
 // route's date when its published content changes; this snapshot was edited on
-// 8 October 2026.
+// 10 October 2026.
 export const PUBLIC_ROUTES = [
-  { path: "/", lastModified: "2026-10-08" },
-  { path: "/bulk-qr-code-generator", lastModified: "2026-10-08" },
-  { path: "/bulk-qr-code-generator-from-excel", lastModified: "2026-10-08" },
-  { path: "/about", lastModified: "2026-10-08" },
-  { path: "/privacy", lastModified: "2026-10-08" },
-  { path: "/contact", lastModified: "2026-10-08" },
-  { path: "/guides", lastModified: "2026-10-08" },
-  { path: "/guides/how-to-make-qr-codes-in-bulk", lastModified: "2026-10-08" },
-  { path: "/guides/qr-code-print-size", lastModified: "2026-10-08" },
-  { path: "/guides/qr-code-error-correction", lastModified: "2026-10-08" },
-  { path: "/best-bulk-qr-code-generators", lastModified: "2026-10-08" },
-  { path: "/bulk-barcode-and-qr-code-generator", lastModified: "2026-10-08" },
-  { path: "/bulk-vcard-qr-code-generator", lastModified: "2026-10-08" },
+  { path: "/", lastModified: "2026-10-10" },
+  { path: "/bulk-qr-code-generator", lastModified: "2026-10-10" },
+  { path: "/bulk-qr-code-generator-from-excel", lastModified: "2026-10-10" },
+  { path: "/about", lastModified: "2026-10-10" },
+  { path: "/privacy", lastModified: "2026-10-10" },
+  { path: "/contact", lastModified: "2026-10-10" },
+  { path: "/guides", lastModified: "2026-10-10" },
+  { path: "/guides/how-to-make-qr-codes-in-bulk", lastModified: "2026-10-10" },
+  { path: "/guides/qr-code-print-size", lastModified: "2026-10-10" },
+  { path: "/guides/qr-code-error-correction", lastModified: "2026-10-10" },
+  { path: "/best-bulk-qr-code-generators", lastModified: "2026-10-10" },
+  { path: "/bulk-barcode-and-qr-code-generator", lastModified: "2026-10-10" },
+  { path: "/bulk-vcard-qr-code-generator", lastModified: "2026-10-10" },
 ] as const;
 
 export type PublicPath = (typeof PUBLIC_ROUTES)[number]["path"];
@@ -72,21 +72,22 @@ export function pageMetadata(
   socialImage?: SocialImageMetadata,
 ): Metadata {
   const url = `${SITE_URL}${path}`;
-  const image = socialImage
-    ? {
-        url: `${SITE_URL}${socialImage.path}`,
-        width: socialImage.width ?? 1200,
-        height: socialImage.height ?? 630,
-        alt: socialImage.alt,
-      }
-    : undefined;
-  const twitterImage =
-    image && socialImage
-      ? {
-          ...image,
-          url: `${SITE_URL}${socialImage.twitterPath ?? socialImage.path}`,
-        }
-      : undefined;
+  const imageSource = socialImage ?? {
+    path: "/og/qr-stud-bulk-qr-codes.jpg",
+    alt: `${title} — QR Stud browser-based QR tools`,
+    width: 1200,
+    height: 630,
+  };
+  const image = {
+    url: `${SITE_URL}${imageSource.path}`,
+    width: imageSource.width ?? 1200,
+    height: imageSource.height ?? 630,
+    alt: imageSource.alt,
+  };
+  const twitterImage = {
+    ...image,
+    url: `${SITE_URL}${imageSource.twitterPath ?? imageSource.path}`,
+  };
 
   return {
     title: { absolute: title },
@@ -98,18 +99,14 @@ export function pageMetadata(
       title,
       description,
       siteName: "QR Stud",
-      ...(image ? { images: [image] } : {}),
+      images: [image],
     },
-    ...(twitterImage
-      ? {
-          twitter: {
-            card: "summary_large_image",
-            title,
-            description,
-            images: [twitterImage],
-          },
-        }
-      : {}),
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [twitterImage],
+    },
   };
 }
 

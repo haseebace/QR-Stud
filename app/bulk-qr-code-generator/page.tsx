@@ -92,8 +92,9 @@ export default function BulkQrPage() {
             and replace the example rows.
           </p>
           <p className="flex-1 text-(--text-secondary)">
-            Large batches may need splitting. The launch soft cap will be set
-            after browser testing.
+            Browser capacity depends on your device, image size, and payload
+            length. Split a very large batch if generation becomes slow or your
+            browser reports low memory.
           </p>
         </div>
       </section>

@@ -12,7 +12,7 @@ const path = "/guides/qr-code-print-size";
 const title = "QR code print size";
 const description =
   "Choose a print size and test your QR codes before printing a batch.";
-const updatedDate = "2026-10-08";
+const updatedDate = "2026-10-10";
 const parent = { label: "Guides", href: "/guides" };
 
 describe("editorial metadata", () => {
@@ -33,7 +33,12 @@ describe("editorial metadata", () => {
     expect(metadata).not.toHaveProperty("authors");
     expect(metadata.openGraph).not.toHaveProperty("publishedTime");
     expect(metadata.openGraph).not.toHaveProperty("authors");
-    expect(metadata.openGraph).not.toHaveProperty("images");
+    expect(metadata.openGraph?.images).toEqual([
+      expect.objectContaining({
+        url: "https://qrstud.com/og/qr-stud-bulk-qr-codes.jpg",
+        alt: "QR code print size — QR Stud browser-based QR tools",
+      }),
+    ]);
   });
 
   it("does not infer a modification date from the clock or route inventory", () => {
@@ -205,7 +210,9 @@ describe("shared editorial page", () => {
       "datetime",
       updatedDate,
     );
-    expect(container.querySelector("time")).toHaveTextContent("8 October 2026");
+    expect(container.querySelector("time")).toHaveTextContent(
+      "10 October 2026",
+    );
     expect(
       screen.getByRole("heading", { name: "Quick answer", level: 2 }),
     ).toBeVisible();

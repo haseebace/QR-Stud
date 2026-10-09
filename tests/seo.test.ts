@@ -12,6 +12,8 @@ import { articleMetadata } from "../lib/article-seo";
 const appDirectory = new URL("../app/", import.meta.url);
 const editorialPaths = [
   "/best-bulk-qr-code-generators",
+  "/bulk-barcode-and-qr-code-generator",
+  "/bulk-vcard-qr-code-generator",
   "/guides/how-to-make-qr-codes-in-bulk",
   "/guides/qr-code-error-correction",
   "/guides/qr-code-print-size",
@@ -124,6 +126,11 @@ describe("static page metadata", () => {
         title: (metadata.title as { absolute: string }).absolute,
         description: metadata.description,
         siteName: "QR Stud",
+      });
+      expect(metadata.openGraph?.images).toHaveLength(1);
+      expect(metadata.twitter).toMatchObject({
+        card: "summary_large_image",
+        images: [{ url: "https://qrstud.com/og/qr-stud-bulk-qr-codes.jpg" }],
       });
       expect(new URL(url).origin).toBe("https://qrstud.com");
       expect(new URL(url).pathname).toBe(path);
