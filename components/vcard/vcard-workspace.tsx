@@ -2,12 +2,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import posthog from "posthog-js";
 import { ChevronDown, ImagePlus, QrCode } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { inputStyles, SelectField } from "@/components/ui/field";
 import { downloadUrl, useQrBatch } from "@/components/tools/use-qr-batch";
 import { defaultSettings, type QrSettings } from "@/lib/qr/types";
 import { serializeVCard, type VCardFields } from "@/lib/vcard/serialize";
+import { posthogLog } from "@/lib/posthog-log";
 
 const initial: VCardFields = { firstName: "", lastName: "", organization: "", phone: "", email: "", website: "" };
 const fields: [keyof VCardFields, string][] = [["firstName", "First name"], ["lastName", "Last name"], ["organization", "Organization"], ["phone", "Phone"], ["email", "Email"], ["website", "Website"]];
@@ -39,15 +41,28 @@ function VCardQrPanel({ content, filename, hasContent }: { content: string; file
     setSettings(previous => ({ ...previous, [key]: value }));
   }
 
+  const captureProperties = {
+    image_size: settings.size,
+    error_correction: settings.correction,
+    margin_modules: settings.margin,
+  };
+
   async function generate() {
     if (!rows.length) return;
-    await generateBatch(rows, settings, false);
+    const result = await generateBatch(rows, settings, false);
+    if (result) {
+      posthog.capture("vcard_qr_generated", captureProperties);
+      posthogLog.info("vcard qr generated", { ...captureProperties, qr_count: result.count });
+    }
   }
 
   async function downloadPng() {
     const result = view.phase === "done" ? view : await generateBatch(rows, settings, false);
     const image = result?.previews[0];
-    if (image) downloadUrl(image.url, image.filename);
+    if (image) {
+      downloadUrl(image.url, image.filename);
+      posthog.capture("vcard_qr_downloaded", captureProperties);
+    }
   }
 
   return <div className="flex min-w-0 flex-col gap-6 rounded-3xl bg-(--surface-primary) p-4 lg:p-6">

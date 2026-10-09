@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import posthog from "posthog-js";
 import { useState } from "react";
 import { ChevronDown, ImagePlus, QrCode } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import { FileImport } from "./file-import";
 import { downloadUrl, useQrBatch } from "./use-qr-batch";
 import { parsePaste, prepareRows } from "@/lib/qr/input";
 import { defaultSettings, type QrRow, type QrSettings } from "@/lib/qr/types";
+import { posthogLog } from "@/lib/posthog-log";
 
 const example = "https://example.com/product-a\nhttps://example.com/product-b\nhttps://example.com/product-c";
 const titleClass = "text-[22px] leading-7 font-bold";
@@ -44,13 +46,34 @@ export function BulkQrTool({ inputRows }: { inputRows?: QrRow[] }) {
   function changeTab(next: "paste" | "upload") {
     setTab(next); batch.reset(); setSelected(0);
   }
+  const captureProperties = {
+    input_source: inputRows ? "mapped_spreadsheet" : tab,
+    qr_count: prepared.length,
+    image_size: settings.size,
+    error_correction: settings.correction,
+    margin_modules: settings.margin,
+    deduplication_enabled: deduplicate,
+  };
+  async function generate() {
+    const result = await batch.generate(rows, settings, deduplicate);
+    if (result) {
+      posthog.capture("qr_batch_generated", captureProperties);
+      posthogLog.info("qr batch generated", { ...captureProperties, qr_count: result.count });
+    }
+  }
   async function save(kind: "png" | "zip") {
     const result = batch.view.phase === "done" ? batch.view : await batch.generate(rows, settings, deduplicate);
     if (!result) return;
-    if (kind === "zip" && result.zipUrl) downloadUrl(result.zipUrl, "qr-stud-batch.zip");
+    if (kind === "zip" && result.zipUrl) {
+      downloadUrl(result.zipUrl, "qr-stud-batch.zip");
+      posthog.capture("qr_zip_downloaded", { ...captureProperties, qr_count: result.count });
+    }
     if (kind === "png") {
       const image = result.previews[selected] ?? result.previews[0];
-      if (image) downloadUrl(image.url, image.filename);
+      if (image) {
+        downloadUrl(image.url, image.filename);
+        posthog.capture("qr_png_downloaded", { ...captureProperties, qr_count: result.count });
+      }
     }
   }
   return <Card className="font-primary flex flex-col gap-4 p-4 lg:gap-6 lg:p-8">
@@ -87,7 +110,7 @@ export function BulkQrTool({ inputRows }: { inputRows?: QrRow[] }) {
         </div>
         <label className="flex min-h-12 cursor-pointer items-center gap-3"><input type="checkbox" checked={deduplicate} onChange={e => { setDeduplicate(e.target.checked); batch.reset(); setSelected(0); }} className="size-6 shrink-0 accent-[var(--action-primary)]" /><span>Remove duplicate values</span></label>
         <div className="flex flex-col gap-2 sm:flex-row sm:gap-4">
-          <Button disabled={running || !prepared.length} onClick={() => { setSelected(0); void batch.generate(rows, settings, deduplicate); }}>Generate {prepared.length} QR codes</Button>
+          <Button disabled={running || !prepared.length} onClick={() => { setSelected(0); void generate(); }}>Generate {prepared.length} QR codes</Button>
          <Button variant="secondary" onClick={() => { setText(example); setTab("paste"); batch.reset(); setSelected(0); }} disabled={Boolean(inputRows)}>Try an example list</Button>
         </div>
          {prepared.length > 1000 && <p className="rounded-2xl bg-[var(--status-warning-surface)] p-4 text-[var(--status-warning)]">This is a large batch. Smaller images or separate batches can reduce memory use. The tested launch limit is still being established.</p>}

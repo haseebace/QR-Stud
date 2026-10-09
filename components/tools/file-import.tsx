@@ -1,5 +1,6 @@
 "use client";
 
+import posthog from "posthog-js";
 import { useRef, useState } from "react";
 import { ArtworkIcon } from "@/components/ui/artwork-icon";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,7 @@ import { SelectField } from "@/components/ui/field";
 import { PrivacyNote } from "@/components/ui/privacy-note";
 import { importFile, sampleSheet, type InputSheet } from "@/lib/qr/import-file";
 import type { QrRow } from "@/lib/qr/types";
+import { posthogLog } from "@/lib/posthog-log";
 
 export function FileImport({ onContinue, onReset, compact = false }: { onContinue: (rows: QrRow[]) => void; onReset?: () => void; compact?: boolean }) {
   const [sheets, setSheets] = useState<InputSheet[]>([]);
@@ -31,7 +33,19 @@ export function FileImport({ onContinue, onReset, compact = false }: { onContinu
     if (!file) return;
     const token = ++sequence.current;
     onReset?.(); setBusy(true); setError("");
-    try { const next = await importFile(file); if (token === sequence.current) applySheets(next, file.name); }
+    try {
+      const next = await importFile(file);
+      if (token === sequence.current) {
+        applySheets(next, file.name);
+        const importProperties = {
+          file_type: file.name.toLowerCase().endsWith(".csv") ? "csv" : "xlsx",
+          worksheet_count: next.length,
+          row_count: next.reduce((count, inputSheet) => count + inputSheet.rows.length, 0),
+        };
+        posthog.capture("spreadsheet_imported", importProperties);
+        posthogLog.info("spreadsheet imported", importProperties);
+      }
+    }
     catch (e) { if (token === sequence.current) setError(e instanceof Error ? e.message : "Could not read that file."); }
     finally { if (token === sequence.current) setBusy(false); if (fileInput.current) fileInput.current.value = ""; }
   }
@@ -43,7 +57,7 @@ export function FileImport({ onContinue, onReset, compact = false }: { onContinu
       <input ref={fileInput} type="file" accept=".csv,.xlsx" aria-label="Choose CSV or Excel file" className="sr-only" onChange={e => void load(e.target.files?.[0])} />
       <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row lg:gap-4">
         <Button disabled={busy} onClick={() => fileInput.current?.click()}>Choose file</Button>
-         <Button variant="secondary" disabled={busy} onClick={() => { sequence.current++; setError(""); onReset?.(); applySheets([sampleSheet], "products.xlsx", true); }}>Use a sample spreadsheet</Button>
+         <Button variant="secondary" disabled={busy} onClick={() => { sequence.current++; setError(""); onReset?.(); applySheets([sampleSheet], "products.xlsx", true); posthog.capture("spreadsheet_sample_loaded", { worksheet_count: 1, row_count: sampleSheet.rows.length }); }}>Use a sample spreadsheet</Button>
       </div>
        <p className="w-full text-sm leading-6 text-[var(--text-secondary)]"><span className="lg:hidden">.csv or .xlsx · browser processing</span><span className="hidden lg:inline">.csv or .xlsx · Processing stays in your browser · No account required</span></p>
     </div>
@@ -74,7 +88,7 @@ export function FileImport({ onContinue, onReset, compact = false }: { onContinu
       <div className="flex flex-col gap-1"><p className="text-xs leading-4 font-bold text-[var(--text-secondary)]">QR content</p><p className="break-all text-sm leading-6">{r.content || "Empty"}</p></div>
     </div>)}</div>}
     <div className="flex flex-col gap-4 sm:flex-row">
-      <Button disabled={busy || !mapped.some(r => r.content)} onClick={() => onContinue(mapped)}>{compact ? "Use these rows" : "Continue to QR options"}</Button>
+      <Button disabled={busy || !mapped.some(r => r.content)} onClick={() => { onContinue(mapped); posthog.capture("spreadsheet_rows_mapped", { input_source: isSample ? "sample" : "upload", mapped_row_count: mapped.length, ready_row_count: mapped.filter(row => row.content).length }); }}>{compact ? "Use these rows" : "Continue to QR options"}</Button>
       <Button variant="secondary" disabled={busy} onClick={() => fileInput.current?.click()}>Replace file</Button>
     </div>
      {!compact && <PrivacyNote><span className="text-sm leading-6">Your spreadsheet stays on your device. The file is processed in your browser and never uploaded. The tested launch batch cap is pending.</span></PrivacyNote>}
