@@ -61,6 +61,8 @@ export interface SocialImageMetadata {
   path: string;
   twitterPath?: string;
   alt: string;
+  width?: number;
+  height?: number;
 }
 
 export function pageMetadata(
@@ -73,14 +75,18 @@ export function pageMetadata(
   const image = socialImage
     ? {
         url: `${SITE_URL}${socialImage.path}`,
-        width: 1200,
-        height: 630,
+        width: socialImage.width ?? 1200,
+        height: socialImage.height ?? 630,
         alt: socialImage.alt,
       }
     : undefined;
-  const twitterImage = image && socialImage
-    ? { ...image, url: `${SITE_URL}${socialImage.twitterPath ?? socialImage.path}` }
-    : undefined;
+  const twitterImage =
+    image && socialImage
+      ? {
+          ...image,
+          url: `${SITE_URL}${socialImage.twitterPath ?? socialImage.path}`,
+        }
+      : undefined;
 
   return {
     title: { absolute: title },

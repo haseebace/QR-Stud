@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/react";
 import { MotionConfig } from "framer-motion";
 import { SITE_URL } from "@/lib/seo";
@@ -15,8 +15,17 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "QR Stud – Free, Private QR Tools", template: "%s | QR Stud" },
-  description: "Make QR codes from a list, CSV, or Excel file. Free tools, local processing, and no account required.",
+  title: {
+    default: "QR Stud – Free, Private QR Tools",
+    template: "%s | QR Stud",
+  },
+  description:
+    "Make QR codes from a list, CSV, or Excel file. Free tools, local processing, and no account required.",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#315a4a",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -28,11 +37,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body>
         <MotionConfig reducedMotion="user">
-          <a href="#main-content" className="sr-only z-50 rounded-2xl bg-(--action-primary) p-4 text-(--text-on-primary) focus:not-sr-only focus:absolute focus:top-4 focus:left-4">Skip to content</a>
+          <a
+            href="#main-content"
+            className="sr-only z-50 rounded-2xl bg-(--action-primary) p-4 text-(--text-on-primary) focus:not-sr-only focus:absolute focus:top-4 focus:left-4"
+          >
+            Skip to content
+          </a>
           <SiteHeader />
-          <div className="mx-auto w-full max-w-[1440px]">
-            {children}
-          </div>
+          <div className="mx-auto w-full max-w-[1440px]">{children}</div>
           <SiteFooter />
         </MotionConfig>
         <Analytics />
