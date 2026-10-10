@@ -206,7 +206,14 @@ export default function PrivacyPage() {
               >
                 bulk QR code generator
               </Link>{" "}
-              to create a batch locally.
+              to create a batch locally. For privacy questions, email{" "}
+              <a
+                href="mailto:contact@qrstud.com"
+                className="font-bold text-[var(--action-primary)] underline underline-offset-4"
+              >
+                contact@qrstud.com
+              </a>
+              .
             </p>
           </section>
         </article>

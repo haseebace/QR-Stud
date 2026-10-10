@@ -161,6 +161,12 @@ export function homepageStructuredData(): Record<string, unknown> {
         name: "QR Stud",
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}/icon.png`,
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          email: "contact@qrstud.com",
+          url: `${SITE_URL}/contact`,
+        },
       },
       {
         "@type": "WebSite",

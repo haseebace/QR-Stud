@@ -49,7 +49,14 @@ export default function AboutPage() {
             QR Stud is a small set of free QR tools for turning everyday lists
             and spreadsheets into useful QR images. The first tool creates a
             batch of named QR codes from pasted text, CSV, or Excel while
-            processing the work in your browser.
+            processing the work in your browser. For support, email{" "}
+            <a
+              href="mailto:contact@qrstud.com"
+              className="font-bold text-[var(--action-primary)] underline underline-offset-4"
+            >
+              contact@qrstud.com
+            </a>
+            .
           </p>
           <p className="text-sm leading-6 text-[var(--text-secondary)]">
             Last updated: <time dateTime="2026-10-10">10 October 2026</time>

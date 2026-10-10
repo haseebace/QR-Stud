@@ -155,6 +155,12 @@ describe("production pages and crawlable HTML", () => {
       name: "QR Stud",
       url: "https://qrstud.com/",
       logo: "https://qrstud.com/icon.png",
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer support",
+        email: "contact@qrstud.com",
+        url: "https://qrstud.com/contact",
+      },
     });
     expect(website).toMatchObject({
       name: "QR Stud",
@@ -164,6 +170,12 @@ describe("production pages and crawlable HTML", () => {
     expect(website.publisher).toEqual({
       "@id": "https://qrstud.com/#organization",
     });
+
+    const contactDocument = await page("/contact");
+    expect(
+      contactDocument.querySelector('a[href="mailto:contact@qrstud.com"]')
+        ?.textContent,
+    ).toContain("contact@qrstud.com");
   });
 
   it("all internal links and fragment targets resolve on implemented pages", async () => {

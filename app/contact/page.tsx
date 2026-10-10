@@ -154,14 +154,18 @@ export default function ContactPage() {
               Privacy-safe issue details
             </h2>
             <p className="leading-6 text-[var(--text-secondary)]">
-              There is no direct support email, contact form, or other support
-              channel available on this route. If you report an issue through a
-              channel you independently verify, include your browser and
-              operating system, route, input type, file extension and
-              approximate file size, row count, selected options, exact error
-              text, and repeatable steps. Redact QR values, URLs with tokens,
-              filenames, personal information, credentials, and private
-              screenshots. The{" "}
+              For help with QR Stud, email{" "}
+              <a
+                href="mailto:contact@qrstud.com"
+                className="font-bold text-[var(--action-primary)] underline underline-offset-4"
+              >
+                contact@qrstud.com
+              </a>
+              . When reporting an issue, include your browser and operating
+              system, route, input type, file extension and approximate file
+              size, row count, selected options, exact error text, and
+              repeatable steps. Redact QR values, URLs with tokens, filenames,
+              personal information, credentials, and private screenshots. The{" "}
               <Link
                 href="/privacy"
                 className="font-bold text-[var(--action-primary)] underline underline-offset-4"
