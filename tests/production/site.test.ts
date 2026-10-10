@@ -141,6 +141,7 @@ describe("production pages and crawlable HTML", () => {
 
   it("exposes the homepage site identity JSON-LD", async () => {
     const document = await page("/");
+    expect(document.title).toBe("QR Stud | Free Private QR Code Tools");
     const schemas = [
       ...document.querySelectorAll('script[type="application/ld+json"]'),
     ]

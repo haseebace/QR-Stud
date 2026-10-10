@@ -5,7 +5,7 @@ import { HomePage } from "@/components/pages/home-page";
 
 export const metadata: Metadata = pageMetadata(
   "/",
-  "QR Stud – Free Online Tools, No Signup",
+  "QR Stud | Free Private QR Code Tools",
   "Create QR codes in bulk from a list, CSV, or Excel file. Preview your batch, download a named ZIP, and keep your data in your browser.",
   {
     path: "/og/qr-stud-bulk-qr-codes.jpg",
