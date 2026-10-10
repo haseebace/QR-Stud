@@ -150,3 +150,27 @@ export function toolStructuredData({
     ],
   };
 }
+
+export function homepageStructuredData(): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: "QR Stud",
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/icon.png`,
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        name: "QR Stud",
+        alternateName: ["QRStud"],
+        url: `${SITE_URL}/`,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en",
+      },
+    ],
+  };
+}

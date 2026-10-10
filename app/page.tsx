@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { StructuredData } from "@/components/site/structured-data";
+import { homepageStructuredData, pageMetadata } from "@/lib/seo";
 import { HomePage } from "@/components/pages/home-page";
 
 export const metadata: Metadata = pageMetadata(
@@ -15,5 +16,10 @@ export const metadata: Metadata = pageMetadata(
 );
 
 export default function Page() {
-  return <HomePage />;
+  return (
+    <>
+      <StructuredData data={homepageStructuredData()} />
+      <HomePage />
+    </>
+  );
 }
