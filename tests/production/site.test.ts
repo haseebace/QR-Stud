@@ -139,6 +139,33 @@ describe("production pages and crawlable HTML", () => {
     },
   );
 
+  it("exposes the homepage site identity JSON-LD", async () => {
+    const document = await page("/");
+    const schemas = [
+      ...document.querySelectorAll('script[type="application/ld+json"]'),
+    ]
+      .map((script) => JSON.parse(script.textContent ?? ""))
+      .flatMap((schema) => schema["@graph"] ?? []);
+    const organization = schemas.find(
+      (schema) => schema["@type"] === "Organization",
+    );
+    const website = schemas.find((schema) => schema["@type"] === "WebSite");
+
+    expect(organization).toMatchObject({
+      name: "QR Stud",
+      url: "https://qrstud.com/",
+      logo: "https://qrstud.com/icon.png",
+    });
+    expect(website).toMatchObject({
+      name: "QR Stud",
+      alternateName: ["QRStud"],
+      url: "https://qrstud.com/",
+    });
+    expect(website.publisher).toEqual({
+      "@id": "https://qrstud.com/#organization",
+    });
+  });
+
   it("all internal links and fragment targets resolve on implemented pages", async () => {
     const urls = new Set<string>();
     for (const { path } of PUBLIC_ROUTES) {
