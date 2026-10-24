@@ -4,6 +4,10 @@
 
 QR Stud is an English-first, SEO-focused tools site for generating QR codes in bulk. The primary workflow accepts one value per pasted line, a CSV file, or an XLSX file, lets the user map content and optional filename columns, previews a small set of codes, and produces named PNG files individually or in one ZIP. It also includes explanatory guides and a limited single-contact vCard workflow.
 
+🌐 [Open QR Stud](https://qrstud.com)
+
+<a href="https://verifieddr.com/website/qrstud-com" target="_blank"><img src="https://verifieddr.com/badge/qrstud-com.svg?metric=truedr" alt="Verified DR - Verified Domain Rating for qrstud.com" width="220" height="68" /></a>
+
 ## Privacy and processing
 
 - Input text and files are parsed in the browser.
