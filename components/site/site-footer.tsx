@@ -1,3 +1,5 @@
+/* eslint-disable @next/next/no-img-element */
+
 import Link from "next/link";
 
 const companyLinks = [
@@ -11,6 +13,17 @@ const trademark =
 const linkStyle =
   "flex min-h-12 items-center py-3 text-[var(--text-secondary)] hover:text-[var(--action-primary)]";
 const mobileLinkStyle = `${linkStyle} [body:has([data-page=home])_&]:justify-center`;
+
+function DanielLaunchesBadge() {
+  return (
+    <div className="flex w-full justify-center [&>a>img]:h-auto [&>a>img]:max-w-full">
+      {/* prettier-ignore */}
+      <a href="https://daniellaunches.com" target="_blank">
+        <img src="https://daniellaunches.com/badge-light.svg" alt="Featured on DanielLaunches" width="220" height="48" />
+      </a>
+    </div>
+  );
+}
 
 export function SiteFooter() {
   return (
@@ -125,6 +138,9 @@ export function SiteFooter() {
         <p className="text-sm leading-6 text-[var(--text-secondary)]">
           {trademark}
         </p>
+      </div>
+      <div className="mx-auto flex w-full max-w-[1440px] justify-center px-6 pb-6 lg:px-8 lg:pb-8">
+        <DanielLaunchesBadge />
       </div>
     </footer>
   );
