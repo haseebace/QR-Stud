@@ -25,6 +25,17 @@ function DanielLaunchesBadge() {
   );
 }
 
+function VerifiedDrBadge() {
+  return (
+    <div className="flex w-full justify-center [&>a>img]:h-auto [&>a>img]:max-w-full">
+      {/* prettier-ignore */}
+      <a href="https://verifieddr.com/website/qrstud-com" target="_blank">
+        <img src="https://verifieddr.com/badge/qrstud-com.svg?style=flat&metric=truedr" alt="Verified DR - Verified Domain Rating for qrstud.com" width="180" height="28" />
+      </a>
+    </div>
+  );
+}
+
 export function SiteFooter() {
   return (
     <footer className="bg-[var(--surface-subtle)]">
@@ -139,8 +150,9 @@ export function SiteFooter() {
           {trademark}
         </p>
       </div>
-      <div className="mx-auto flex w-full max-w-[1440px] justify-center px-6 pb-6 lg:px-8 lg:pb-8">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-3 px-6 pb-6 lg:px-8 lg:pb-8">
         <DanielLaunchesBadge />
+        <VerifiedDrBadge />
       </div>
     </footer>
   );
