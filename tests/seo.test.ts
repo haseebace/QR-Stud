@@ -16,6 +16,7 @@ const editorialPaths = [
   "/bulk-vcard-qr-code-generator",
   "/guides/how-to-make-qr-codes-in-bulk",
   "/guides/qr-code-error-correction",
+  "/guides/qr-code-landing-page-checklist",
   "/guides/qr-code-print-size",
 ];
 const expectedPaths = [
@@ -30,6 +31,7 @@ const expectedPaths = [
   "/guides",
   "/guides/how-to-make-qr-codes-in-bulk",
   "/guides/qr-code-error-correction",
+  "/guides/qr-code-landing-page-checklist",
   "/guides/qr-code-print-size",
   "/privacy",
 ];
@@ -91,11 +93,11 @@ function exportedMetadata(file: URL): Metadata {
 }
 
 describe("public SEO route inventory", () => {
-  it("includes all 13 implemented public pages, without 404 or future routes", () => {
+  it("includes all 14 implemented public pages, without 404 or future routes", () => {
     const paths = PUBLIC_ROUTES.map((route) => route.path);
     expect(implementedPaths().sort()).toEqual(expectedPaths);
     expect([...paths].sort()).toEqual(expectedPaths);
-    expect(new Set(paths).size).toBe(13);
+    expect(new Set(paths).size).toBe(14);
   });
 });
 
@@ -197,12 +199,12 @@ describe("static page metadata", () => {
 });
 
 describe("sitemap", () => {
-  it("publishes exactly the 13 production URLs with the site's slash policy", () => {
+  it("publishes exactly the 14 production URLs with the site's slash policy", () => {
     const entries = sitemap();
     expect(entries.map((entry) => entry.url).sort()).toEqual(
       expectedPaths.map((path) => `https://qrstud.com${path}`).sort(),
     );
-    expect(new Set(entries.map((entry) => entry.url)).size).toBe(13);
+    expect(new Set(entries.map((entry) => entry.url)).size).toBe(14);
     expect(
       entries.find((entry) => entry.url === "https://qrstud.com/"),
     ).toBeDefined();

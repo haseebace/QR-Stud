@@ -50,6 +50,10 @@ export const PUBLIC_ROUTES = [
   { path: "/guides/how-to-make-qr-codes-in-bulk", lastModified: "2026-10-10" },
   { path: "/guides/qr-code-print-size", lastModified: "2026-10-10" },
   { path: "/guides/qr-code-error-correction", lastModified: "2026-10-10" },
+  {
+    path: "/guides/qr-code-landing-page-checklist",
+    lastModified: "2026-11-09",
+  },
   { path: "/best-bulk-qr-code-generators", lastModified: "2026-10-10" },
   { path: "/bulk-barcode-and-qr-code-generator", lastModified: "2026-10-10" },
   { path: "/bulk-vcard-qr-code-generator", lastModified: "2026-10-10" },
