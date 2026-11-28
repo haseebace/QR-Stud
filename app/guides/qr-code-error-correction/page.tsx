@@ -10,7 +10,7 @@ import {
 export const metadata: Metadata = articleMetadata(
   "/guides/qr-code-error-correction",
   "QR Code Error Correction Levels: L, M, Q & H Explained",
-  "Compare QR code error correction levels L, M, Q and H, understand their codeword recovery percentages, and choose a setting without sacrificing print clarity.",
+  "L recovers about 7%, M 15%, Q 25% and H 30%. Learn what each level means and which one to pick for labels and packaging, and how to test the printed code.",
   "2026-10-10",
 );
 
@@ -233,6 +233,10 @@ export default function ErrorCorrectionPage() {
         {
           label: "Make and download QR codes in bulk",
           href: "/guides/how-to-make-qr-codes-in-bulk",
+        },
+        {
+          label: "Compare bulk QR tools",
+          href: "/best-bulk-qr-code-generators",
         },
       ]}
     />
