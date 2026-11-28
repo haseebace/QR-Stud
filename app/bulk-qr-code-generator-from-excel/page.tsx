@@ -7,7 +7,7 @@ import { StructuredData } from "@/components/site/structured-data";
 
 export const metadata: Metadata = pageMetadata(
   "/bulk-qr-code-generator-from-excel",
-  "Bulk QR Code Generator from Excel & CSV",
+  "Free Bulk QR Code Generator from Excel and CSV",
   "Turn Excel XLSX or CSV rows into QR codes in one batch. Map content and file-name columns, preview your rows, and download a PNG ZIP in your browser.",
   {
     path: "/og/qr-stud-bulk-qr-codes.jpg",
