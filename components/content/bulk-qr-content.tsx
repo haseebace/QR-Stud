@@ -600,6 +600,14 @@ export function BulkQrContent() {
               href: "/guides/qr-code-error-correction",
               Icon: ScanLine,
             },
+            {
+              title: "Compare bulk tools",
+              description:
+                "Use a short checklist to pick the right bulk tool for your job.",
+              label: "Compare bulk tools",
+              href: "/best-bulk-qr-code-generators",
+              Icon: QrCode,
+            },
           ].map(({ title, description, label, href, Icon }) => (
             <article key={title} className={cardClass}>
               <Icon
