@@ -36,6 +36,13 @@ const readingLinks = [
     desktop: "Balance recovery and density with the right correction level.",
     mobile: "Find the balance between recovery and density.",
   },
+  {
+    title: "Compare bulk QR tools",
+    artwork: "guides",
+    href: "/best-bulk-qr-code-generators",
+    desktop: "Use a short checklist to pick the right bulk tool for your job.",
+    mobile: "Pick the right bulk tool for your job.",
+  },
 ] as const;
 
 const sectionClass = "px-6 py-8 lg:px-16 lg:py-12";
