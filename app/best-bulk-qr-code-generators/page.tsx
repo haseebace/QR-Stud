@@ -6,8 +6,8 @@ import { ArticlePage, GuideCallout } from "@/components/content/editorial-page";
 
 export const metadata: Metadata = articleMetadata(
   "/best-bulk-qr-code-generators",
-  "Best Bulk QR Code Generators: A Practical Checklist",
-  "Choose a bulk QR code generator using a practical checklist for CSV and Excel mapping, named ZIP exports, privacy, limits, and static versus dynamic codes.",
+  "Best Bulk QR Code Generator: Free Checklist to Pick One",
+  "Pick the right bulk QR code generator for your job. Check CSV and Excel mapping, named ZIP exports, privacy and limits, then try the free tool.",
   "2026-10-10",
 );
 
