@@ -261,6 +261,10 @@ export default function BulkHowToPage() {
           label: "Choose QR error correction levels",
           href: "/guides/qr-code-error-correction",
         },
+        {
+          label: "Compare bulk QR tools",
+          href: "/best-bulk-qr-code-generators",
+        },
       ]}
     />
   );
