@@ -7,8 +7,8 @@ import { StructuredData } from "@/components/site/structured-data";
 
 export const metadata: Metadata = pageMetadata(
   "/bulk-qr-code-generator",
-  "Free Bulk QR Code Generator | No Signup",
-  "Generate QR codes in bulk from a list, CSV, or Excel file. Preview your batch, set shared options, and download named PNGs in one ZIP.",
+  "Bulk QR Code Generator: Free, No Signup, ZIP Download",
+  "Make hundreds of QR codes at once from a list, CSV or Excel file. Preview your batch, then download named PNGs in one ZIP. Free, no signup needed.",
   {
     path: "/og/qr-stud-bulk-qr-codes.jpg",
     alt: "Free bulk QR code generator with private, browser-based ZIP downloads",
